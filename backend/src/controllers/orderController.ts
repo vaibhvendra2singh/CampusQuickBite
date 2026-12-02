@@ -3,7 +3,6 @@ import { Request, Response } from 'express';
 import { supabase } from '../config/supabase';
 import { AuthRequest } from '../middleware/auth';
 import jwt from 'jsonwebtoken';
-import { createCanvas } from 'canvas';
 import { notifyOrderUpdate, notifyWalletUpdate } from '../services/socketService';
 import { sendSuccess, sendError, sendPaginated } from '../utils/response';
 import { auditLog } from '../utils/auditLog';
@@ -911,9 +910,28 @@ export const generateReceiptImage = async (req: AuthRequest, res: Response): Pro
             return;
         }
 
+        let createCanvasFn: ((w: number, h: number) => any) | null = null;
+        try {
+            // eslint-disable-next-line @typescript-eslint/no-require-imports
+            createCanvasFn = require('canvas').createCanvas;
+        } catch {
+            createCanvasFn = null;
+        }
+
+        if (!createCanvasFn) {
+            const itemsSvg = (order.order_items || [])
+                .map((item: any, idx: number) => `<text x="30" y="${230 + idx * 24}" font-family="monospace" font-size="13" fill="#121212">${item.quantity}x ${String(item.menu_items?.name || 'Item').replace(/[<>&]/g, '')} - INR ${(item.price * item.quantity).toFixed(2)}</text>`)
+                .join('');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="450" height="600"><rect width="450" height="600" fill="#fff"/><rect width="450" height="110" fill="#FF4D00"/><text x="30" y="55" font-family="sans-serif" font-weight="bold" font-size="26" fill="#fff">ACE-D-COMIDA</text><text x="30" y="85" font-family="monospace" font-size="13" fill="#fff">ORDER #${order.id} • ${String(order.status || '').toUpperCase()}</text><text x="30" y="150" font-family="sans-serif" font-weight="bold" font-size="16" fill="#000">${String(order.outlets?.name || 'Outlet').replace(/[<>&]/g, '')}</text><text x="30" y="190" font-family="monospace" font-size="12" fill="#666">ITEMS:</text>${itemsSvg}<text x="30" y="530" font-family="sans-serif" font-weight="bold" font-size="18" fill="#FF4D00">TOTAL: INR ${Number(order.total_amount || 0).toFixed(2)}</text></svg>`;
+            res.setHeader('Content-Type', 'image/svg+xml');
+            res.setHeader('Content-Disposition', `attachment; filename=receipt_${order.id}.svg`);
+            res.send(svg);
+            return;
+        }
+
         const width = 450;
         const height = 750;
-        const canvas = createCanvas(width, height);
+        const canvas = createCanvasFn(width, height);
         const ctx = canvas.getContext('2d');
 
         const brandColor = '#0070FF';

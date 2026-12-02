@@ -14,7 +14,8 @@ export const useSocket = () => {
     const [socket, setSocket] = useState<Socket | null>(null);
 
     useEffect(() => {
-        if (isAuthenticated && user) {
+        const isVercelServerless = SOCKET_URL.includes('.vercel.app') || import.meta.env.VITE_DISABLE_SOCKET === 'true';
+        if (isAuthenticated && user && !isVercelServerless) {
             const newSocket = io(SOCKET_URL, {
                 transports: ['polling', 'websocket'],
                 reconnection: true,

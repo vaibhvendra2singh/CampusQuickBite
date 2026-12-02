@@ -26,7 +26,6 @@
     "@types/nodemailer": "^7.0.11",
     "@types/sanitize-html": "^2.16.1",
     "bcryptjs": "^3.0.3",
-    "canvas": "^3.2.1",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "crypto-js": "^4.2.0",
@@ -48,6 +47,9 @@
     "web-push": "^3.6.7",
     "winston": "^3.19.0",
     "zod": "^4.3.6"
+  },
+  "optionalDependencies": {
+    "canvas": "^3.2.1"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
