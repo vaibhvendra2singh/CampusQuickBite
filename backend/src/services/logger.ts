@@ -10,6 +10,23 @@ const consoleFormat = printf(({ level, message, timestamp, ...metadata }) => {
     return msg;
 });
 
+const transports: winston.transport[] = [
+    new winston.transports.Console({
+        format: combine(
+            colorize(),
+            timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
+            consoleFormat
+        )
+    })
+];
+
+if (!process.env.VERCEL) {
+    transports.push(
+        new winston.transports.File({ filename: 'logs/error.log', level: 'error' }),
+        new winston.transports.File({ filename: 'logs/combined.log' })
+    );
+}
+
 const logger = winston.createLogger({
     level: process.env.LOG_LEVEL || 'info',
     format: combine(
@@ -18,17 +35,7 @@ const logger = winston.createLogger({
         json()
     ),
     defaultMeta: { service: 'ace-d-comida' },
-    transports: [
-        new winston.transports.Console({
-            format: combine(
-                colorize(),
-                timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
-                consoleFormat
-            )
-        }),
-        new winston.transports.File({ filename: 'logs/error.log', level: 'error' }),
-        new winston.transports.File({ filename: 'logs/combined.log' })
-    ]
+    transports
 });
 
 export default logger;
