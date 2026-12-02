@@ -136,8 +136,8 @@ const GameHub: React.FC = () => {
             }
         };
 
-        window.addEventListener('campus_bite_score', handleScore as EventListener);
-        return () => window.removeEventListener('campus_bite_score', handleScore as EventListener);
+        window.addEventListener('ace_d_comida_score', handleScore as EventListener);
+        return () => window.removeEventListener('ace_d_comida_score', handleScore as EventListener);
     }, [user, claimingPro, updateUser, showToast]);
 
     useEffect(() => {

@@ -118,7 +118,10 @@ export const updateUserRoleSchema = z.object({
 export const toggleUserStatusSchema = z.object({
     field: z.string().optional(),
     value: z.boolean().optional(),
-    is_banned: z.boolean().optional()
+    is_banned: z.boolean().optional(),
+    is_frozen: z.boolean().optional(),
+    is_approved: z.boolean().optional(),
+    is_email_verified: z.boolean().optional()
 });
 
 export const createAnnouncementSchema = z.object({

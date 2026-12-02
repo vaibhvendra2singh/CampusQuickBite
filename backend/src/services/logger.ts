@@ -17,7 +17,7 @@ const logger = winston.createLogger({
         winston.format.errors({ stack: true }),
         json()
     ),
-    defaultMeta: { service: 'campus-quick-bite' },
+    defaultMeta: { service: 'ace-d-comida' },
     transports: [
         new winston.transports.Console({
             format: combine(

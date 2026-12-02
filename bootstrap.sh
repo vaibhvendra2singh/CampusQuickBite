@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ============================================================
-# CampusQuickBite — Universal Setup & Launch Script
+# ACE-D-COMIDA — Universal Setup & Launch Script
 # ============================================================
 
 # Colors for terminal output
@@ -14,7 +14,7 @@ BOLD='\033[1m'
 
 clear
 echo -e "${BLUE}${BOLD}╔══════════════════════════════════════════════════════════╗${NC}"
-echo -e "${BLUE}${BOLD}║           📦 CampusQuickBite Universal Setup             ║${NC}"
+echo -e "${BLUE}${BOLD}║           📦 ACE-D-COMIDA Universal Setup                ║${NC}"
 echo -e "${BLUE}${BOLD}╚══════════════════════════════════════════════════════════╝${NC}"
 echo ""
 

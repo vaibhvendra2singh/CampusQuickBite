@@ -1,7 +1,7 @@
 /**
  * Standardized API Response Utility
  * 
- * Every API response in CampusBite will follow this JSON shape:
+ * Every API response in ACE-D-COMIDA will follow this JSON shape:
  * 
  *  Success: { success: true,  data: any,  message: string, meta?: object }
  *  Error:   { success: false, error: string, details?: any }

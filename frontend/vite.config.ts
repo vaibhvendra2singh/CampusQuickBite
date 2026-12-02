@@ -61,11 +61,11 @@ export default defineConfig(({ mode }) => {
         registerType: 'autoUpdate',
         includeAssets: ['favicon.ico', 'pwa-192x192.png', 'pwa-512x512.png', 'apple-touch-icon.png', 'splash-screen.png'],
         manifest: {
-          name: 'CampusQuickBite',
-          short_name: 'CampusBite',
+          name: 'ACE-D-COMIDA',
+          short_name: 'ACE-D-COMIDA',
           description: 'Premium Campus Food Ordering App',
-          theme_color: '#0070FF',
-          background_color: '#0f172a',
+          theme_color: '#FF4D00',
+          background_color: '#000000',
           display: 'standalone',
           icons: [
             {

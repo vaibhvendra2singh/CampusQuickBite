@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/sandwich.svg" width="80" height="80" alt="CampusQuickBite Logo" />
+  <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/sandwich.svg" width="80" height="80" alt="ACE-D-COMIDA Logo" />
 </p>
 
-<h1 align="center">🍔 CampusQuickBite</h1>
+<h1 align="center">🍔 ACE-D-COMIDA</h1>
 
 <p align="center">
   <strong>The Ultimate Campus Food Symphony.</strong><br/>
@@ -22,7 +22,7 @@
 
 ## 🚀 Overview
 
-**CampusQuickBite** isn't just a food ordering app; it's a gamified ecosystem for university campuses. Built with a cutting-edge stack including **React 19**, **Tailwind v4**, and **Three.js**, it bridges the gap between hungry students and busy vendors with real-time sync, 3D immersion, and a deep secondary "hacker" meta-game.
+**ACE-D-COMIDA** isn't just a food ordering app; it's a gamified ecosystem for university campuses. Built with a cutting-edge stack including **React 19**, **Tailwind v4**, and **Three.js**, it bridges the gap between hungry students and busy vendors with real-time sync, 3D immersion, and a deep secondary "hacker" meta-game.
 
 ---
 
@@ -115,7 +115,7 @@ Need to kill time? While waiting for your order, open the **Multi-Tasking Game H
 
 ## 🕵️ Hidden Layers (Easter Eggs)
 
-CampusQuickBite hides a dark-themed secret world:
+ACE-D-COMIDA hides a dark-themed secret world:
 1. **The Hacker Terminal**: Type `/secret` in the URL or find the portal in the footer.
 2. **Cyberpunk Mode**: A developer secret transforms the entire UI with glitch effects and synthesized audio.
 3. **Badge Hints**: Double-click your avatar or visit `/hints` for a cryptic guide to hidden achievements.
@@ -125,7 +125,7 @@ CampusQuickBite hides a dark-themed secret world:
 ## 🛠️ Project Structure
 
 ```bash
-CampusQuickBite/
+ACE-D-COMIDA/
 ├── frontend/                   # React 19 + Tailwind v4 + Three.js
 │   ├── public/
 │   │   └── firebase-messaging-sw.js   # SW template — secrets injected at build
@@ -203,4 +203,4 @@ cd frontend && npm install && npm run dev
 ---
 
 ## 📜 License
-MIT © CampusQuickBite Team
+MIT © ACE-D-COMIDA Team

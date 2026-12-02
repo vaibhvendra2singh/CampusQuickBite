@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ─────────────────────────────────────────────────────────────
-#  CampusQuickBite  ·  Start Script
+#  ACE-D-COMIDA  ·  Start Script
 # ─────────────────────────────────────────────────────────────
 
 DIM='\033[2m'
@@ -23,7 +23,7 @@ PROJECT_ROOT="$(cd "$(dirname "$0")" && pwd)"
 clear
 
 echo ""
-echo -e "  ${BOLD}Campus Bites${NC}"
+echo -e "  ${BOLD}ACE-D-COMIDA${NC}"
 echo ""
 sep
 echo ""

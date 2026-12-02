@@ -20,7 +20,7 @@ const ASCII_ART = `
         ██████╔╝██║   ██║   ███████╗███████║
         ╚═════╝ ╚═╝   ╚═╝   ╚══════╝╚══════╝
 
-[ CAMPUS BITES — SHADOW NETWORK ACCESS GRANTED ]
+[ ACE-D-COMIDA — SHADOW NETWORK ACCESS GRANTED ]
 [ CLEARANCE LEVEL: SHADOW MEMBER               ]
 [ YOU FOUND THE HIDDEN PATH. WELL PLAYED. 🎩   ]
 `;
@@ -156,7 +156,7 @@ const SecretPage = () => {
                         <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#febc2e' }} />
                         <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#28c840' }} />
                         <span style={{ color: '#00ff46', fontSize: 12, marginLeft: 8, opacity: 0.7 }}>
-                            campus-bites — shadow@terminal ~ /secret
+                            ace-d-comida — shadow@terminal ~ /secret
                         </span>
                     </div>
 

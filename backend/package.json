@@ -1,7 +1,7 @@
 {
-  "name": "campusbite-backend",
+  "name": "ace-d-comida-backend",
   "version": "1.0.0",
-  "description": "CampusBite REST API — campus food ordering backend",
+  "description": "ACE-D-COMIDA REST API — campus food ordering backend",
   "main": "dist/index.js",
   "scripts": {
     "start": "node dist/index.js",

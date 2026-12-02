@@ -56,10 +56,11 @@ export const register = async (req: Request, res: Response): Promise<void> => {
 
         const hashedPassword = await bcrypt.hash(password, 12); 
 
-        // Shop owners and admins are pre-verified (no OTP needed)
-        const isOwnerOrAdmin = normalizedRole === ROLES.OWNER || normalizedRole === ROLES.ADMIN;
-        const otp = isOwnerOrAdmin ? null : Math.floor(100000 + Math.random() * 900000).toString();
-        const otpExpiry = isOwnerOrAdmin ? null : new Date(Date.now() + 10 * 60000).toISOString();
+        // Admins are pre-verified; students verify via email OTP; self-registered owners require admin approval
+        const isAdmin = normalizedRole === ROLES.ADMIN;
+        const isStudent = normalizedRole === ROLES.STUDENT;
+        const otp = isStudent ? Math.floor(100000 + Math.random() * 900000).toString() : null;
+        const otpExpiry = isStudent ? new Date(Date.now() + 10 * 60000).toISOString() : null;
 
         const { data: dbUser, error: dbError } = await supabase
             .from('users')
@@ -71,7 +72,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
                 enrollment_number: enrollmentNumber,
                 email_verification_token: otp,
                 email_verification_expiry: otpExpiry,
-                is_email_verified: isOwnerOrAdmin // owners/admins are pre-verified
+                is_email_verified: isAdmin // only admins are pre-approved; owners require admin approval
             }])
             .select()
             .single();
@@ -82,7 +83,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
             return;
         }
 
-        logger.info(`User registered: ${email} (role: ${normalizedRole}, verified: ${isOwnerOrAdmin})`, { userId: dbUser.id, role: normalizedRole, ip: req.ip });
+        logger.info(`User registered: ${email} (role: ${normalizedRole}, verified: ${isAdmin})`, { userId: dbUser.id, role: normalizedRole, ip: req.ip });
 
         // ── Auto-create outlet for self-registering shop owners ─────────────────
         if (normalizedRole === ROLES.OWNER && shopName) {
@@ -104,17 +105,22 @@ export const register = async (req: Request, res: Response): Promise<void> => {
         }
         // ────────────────────────────────────────────────────────────────────────
 
-        if (!isOwnerOrAdmin && otp) {
+        if (isStudent && otp) {
             sendSignupOTPEmail(email, otp).catch(err => {
                 logger.error(`Failed to send signup OTP to ${email}:`, err);
             });
         }
 
-        if (isOwnerOrAdmin) {
+        if (normalizedRole === ROLES.OWNER) {
             res.status(201).json({
-                message: normalizedRole === ROLES.OWNER
-                    ? `Account and shop "${shopName}" created! You can now log in.`
-                    : 'Account created successfully! You can now log in.',
+                message: `Account and shop "${shopName}" submitted! An admin must approve your owner account before you can log in.`,
+                requiresVerification: false,
+                requiresApproval: true,
+                email: email
+            });
+        } else if (isAdmin) {
+            res.status(201).json({
+                message: 'Account created successfully! You can now log in.',
                 requiresVerification: false,
                 email: email
             });
@@ -161,8 +167,13 @@ export const login = async (req: Request, res: Response): Promise<void> => {
             return;
         }
 
-        // Only students must verify their email. Owners/admins are provisioned by admin and skip verification.
+        // Students must verify email; shop owners must be approved by an admin before logging in.
         const userRole = profileData.role as string;
+        if (userRole === ROLES.OWNER && profileData.is_email_verified !== true) {
+            logger.warn(`Login failed: Owner pending admin approval - ${email}`, { ip: req.ip });
+            sendError(res, 'OWNER_PENDING_APPROVAL', 403);
+            return;
+        }
         const requiresVerification = userRole !== ROLES.OWNER && userRole !== ROLES.ADMIN;
         if (requiresVerification && profileData.is_email_verified === false) {
              logger.warn(`Login failed: Email not verified - ${email}`, { ip: req.ip });
@@ -262,7 +273,7 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
                 return;
             }
 
-            const { data: user, error } = await supabase.from('users').select('is_banned, role').eq('id', decoded.id).single();
+            const { data: user, error } = await supabase.from('users').select('is_banned, role, is_email_verified').eq('id', decoded.id).single();
 
             if (error || !user) {
                 res.clearCookie('refreshToken');
@@ -273,6 +284,12 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
             if (user.is_banned) {
                 res.clearCookie('refreshToken');
                 sendError(res, 'ACCOUNT_BANNED', 403);
+                return;
+            }
+
+            if (user.role === ROLES.OWNER && user.is_email_verified !== true) {
+                res.clearCookie('refreshToken');
+                sendError(res, 'OWNER_PENDING_APPROVAL', 403);
                 return;
             }
 

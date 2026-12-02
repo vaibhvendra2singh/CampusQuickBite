@@ -139,24 +139,24 @@ const OwnerAnalytics = () => {
  <AreaChart data={data.revenueTrend} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
  <defs>
  <linearGradient id="colorRev" x1="0" y1="0" x2="0" y2="1">
- <stop offset="5%" stopColor="#0070FF" stopOpacity={0.2} />
- <stop offset="95%" stopColor="#0070FF" stopOpacity={0} />
+ <stop offset="5%" stopColor="#FF4D00" stopOpacity={0.25} />
+ <stop offset="95%" stopColor="#FF4D00" stopOpacity={0} />
  </linearGradient>
  </defs>
  <CartesianGrid strokeDasharray="6 6" vertical={false} stroke="var(--border-color)" opacity={0.3} />
  <XAxis dataKey="date" stroke="#94a3b8" fontSize={10} fontWeight="600" axisLine={false} tickLine={false} dy={10} />
  <YAxis stroke="#94a3b8" fontSize={10} fontWeight="600" axisLine={false} tickLine={false} tickFormatter={(val) => `₹${val}`} dx={-10} />
  <Tooltip
- contentStyle={{ background: '#0f172a', border: 'none', borderRadius: '12px', color: 'white', fontSize: '11px' }}
- itemStyle={{ color: '#0070FF', fontWeight: '700' }}
+ contentStyle={{ background: '#000000', border: '2px solid #FF4D00', borderRadius: '0px', color: 'white', fontSize: '11px' }}
+ itemStyle={{ color: '#FF4D00', fontWeight: '700' }}
  />
- <Area type="monotone" dataKey="revenue" stroke="#0070FF" strokeWidth={4} fillOpacity={1} fill="url(#colorRev)" animationDuration={1500} />
+ <Area type="monotone" dataKey="revenue" stroke="#FF4D00" strokeWidth={4} fillOpacity={1} fill="url(#colorRev)" animationDuration={1500} />
  </AreaChart>
  </ResponsiveContainer>
  </div>
  </div>
 
- <div className="bg-[var(--bg-card)] p-10 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 shadow-sm">
+ <div className="bg-[var(--bg-card)] p-10 border-2 border-[#262626] shadow-[4px_4px_0_#FF4D00]">
  <div className="flex items-center justify-between mb-10">
  <div>
  <p className="text-[10px] font-bold uppercase tracking-wider text-brand-500 mb-1">Fan Favorites</p>
@@ -169,12 +169,12 @@ const OwnerAnalytics = () => {
  <XAxis type="number" hide />
  <YAxis dataKey="name" type="category" stroke="var(--text-primary)" fontSize={11} fontWeight="600" axisLine={false} tickLine={false} width={100} />
  <Tooltip
- cursor={{ fill: 'rgba(0,112,255,0.02)', radius: 8 }}
- contentStyle={{ background: '#0f172a', border: 'none', borderRadius: '12px', color: 'white', fontSize: '11px' }}
+ cursor={{ fill: 'rgba(255,77,0,0.06)', radius: 0 }}
+ contentStyle={{ background: '#000000', border: '2px solid #FF4D00', borderRadius: '0px', color: 'white', fontSize: '11px' }}
  />
- <Bar dataKey="quantity" radius={[0, 8, 8, 0]} barSize={24} animationDuration={1500}>
+ <Bar dataKey="quantity" radius={[0, 0, 0, 0]} barSize={24} animationDuration={1500}>
  {data.popularItems.map((_: any, index: number) => (
- <Cell key={`cell-${index}`} fill={index === 0 ? '#0070FF' : '#64748b'} opacity={1 - (index * 0.12)} />
+ <Cell key={`cell-${index}`} fill={index === 0 ? '#FF4D00' : '#FFFFFF'} opacity={1 - (index * 0.12)} />
  ))}
  </Bar>
  </BarChart>
@@ -182,7 +182,7 @@ const OwnerAnalytics = () => {
  </div>
  </div>
 
- <div className="bg-[var(--bg-card)] p-10 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 shadow-sm">
+ <div className="bg-[var(--bg-card)] p-10 border-2 border-[#262626] shadow-[4px_4px_0_#FF4D00]">
  <div className="flex items-center justify-between mb-10">
  <div>
  <p className="text-[10px] font-bold uppercase tracking-wider text-orange-500 mb-1">Pace Tracking</p>
@@ -198,7 +198,7 @@ const OwnerAnalytics = () => {
  <Tooltip
  contentStyle={{ background: '#0f172a', border: 'none', borderRadius: '12px', color: 'white', fontSize: '11px' }}
  />
- <Line type="monotone" dataKey="orders" stroke="#0070FF" strokeWidth={4} dot={{ r: 4, fill: '#0070FF', strokeWidth: 2, stroke: 'white' }} activeDot={{ r: 7, strokeWidth: 0 }} animationDuration={1500} />
+ <Line type="monotone" dataKey="orders" stroke="#FF4D00" strokeWidth={4} dot={{ r: 4, fill: '#FF4D00', strokeWidth: 2, stroke: '#000000' }} activeDot={{ r: 7, strokeWidth: 0 }} animationDuration={1500} />
  </LineChart>
  </ResponsiveContainer>
  </div>

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import api from '../../services/api';
 import { FiSearch, FiMapPin, FiStar, FiArrowRight, FiX, FiShield } from 'react-icons/fi';
 import { FadeIn } from '../../components/animations/FadeIn';
-import CampusHeatmap from '../../components/student/CampusHeatmap';
 import { useAuth } from '../../hooks/context/AuthContext';
 import { useToast } from '../../hooks/context/ToastContext';
 import MatrixRain from '../../components/animations/MatrixRain';
@@ -62,17 +61,16 @@ const getVendorImage = (outletName: string, id: number | string) => {
     return images[Math.abs(hash) % images.length];
 };
 
-const CategoryPill = ({ category, isSelected, onClick, index }: { category: { name: string, icon: string, color: string }, isSelected: boolean, onClick: () => void, index: number }) => {
-    const isOdd = index % 2 !== 0;
+const CategoryPill = ({ category, isSelected, onClick }: { category: { name: string, icon: string, color: string }, isSelected: boolean, onClick: () => void, index: number }) => {
     return (
         <button
             onClick={onClick}
-            className={`flex items-center gap-2 sm:gap-3 transition-all duration-150 ease-[cubic-bezier(0.25,1,0.5,1)] flex-shrink-0 group/cat border-2 ${isSelected ? 'border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-card)] shadow-md rotate-1' : 'border-transparent bg-[var(--bg-card)]  text-[var(--text-primary)] '} ${isOdd ? 'rounded-[2rem] rounded-tr-lg py-2 sm:py-3 px-4 sm:px-6' : 'rounded-[2rem] rounded-bl-lg py-2 sm:py-2.5 px-3 sm:px-5'}`}
+            className={`flex items-center gap-2 sm:gap-3 transition-all duration-150 flex-shrink-0 group/cat border-2 py-2 sm:py-2.5 px-3.5 sm:px-5 font-mono-label ${isSelected ? 'border-[#FF4D00] bg-[#FF4D00] text-white shadow-[4px_4px_0_#FFFFFF] -translate-y-0.5' : 'border-[#262626] bg-[#0F0F0F] text-white hover:border-[#FF4D00] shadow-[2px_2px_0_#262626]'}`}
         >
-            <span className={`flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full ${isSelected ? 'bg-[var(--bg-card)]/20' : category.color} text-lg sm:text-xl transition-all group-hover/cat:scale-110`}>
+            <span className={`flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 border border-[#333333] ${isSelected ? 'bg-black text-white' : category.color} text-base sm:text-lg transition-transform group-hover/cat:scale-110`}>
                 {category.icon}
             </span>
-            <span className={`font-semibold text-sm sm:text-lg tracking-tight ${isSelected ? 'text-[var(--bg-card)]' : 'text-[var(--text-secondary)] group-hover/cat:text-[var(--text-primary)]'}`}>{category.name}</span>
+            <span className="font-bold text-xs sm:text-sm uppercase tracking-wider">{category.name}</span>
         </button>
     );
 };
@@ -246,46 +244,56 @@ const HomepageSections = ({ outlets }: { outlets: Outlet[] }) => {
     return (
         <div className="relative w-full min-h-screen">
             {showMatrix && <MatrixRain onComplete={() => setShowMatrix(false)} duration={3500} />}
-            
-            {/* RADAR WIDGET - TOTAL LEFT HUD */}
-            <aside className="fixed left-6 top-32 bottom-10 w-[160px] hidden xl:block z-[60] overflow-y-auto custom-scrollbar" style={{ maskImage: 'linear-gradient(to bottom, black 95%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, black 95%, transparent 100%)' }}>
-                <FadeIn delay={0.2} direction="right">
-                    <div className="bg-[var(--bg-card)]/30 backdrop-blur-3xl rounded-[2rem] border border-[var(--border-color)] overflow-hidden shadow-2xl flex flex-col">
-                        <div className="p-4 border-b border-[var(--border-color)] bg-[var(--bg-input)]/40">
-                            <h3 className="text-sm font-black text-[var(--text-primary)] uppercase tracking-[0.2em] opacity-80">Campus Radar</h3>
-                            <div className="flex items-center gap-1.5 mt-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                                <span className="text-[11px] font-black text-emerald-500 uppercase tracking-widest opacity-80">Live Signal</span>
-                            </div>
-                        </div>
-                        <div className="p-2 flex-1">
-                            <CampusHeatmap outlets={outlets} compact />
-                        </div>
-                    </div>
-                </FadeIn>
-            </aside>
 
             {/* MAIN CONTENT AREA - CENTERED */}
-            <main className="w-full max-w-4xl mx-auto px-4 py-12 sm:py-20 relative z-10">
-                {/* Hero Header */}
-                <div className="w-full text-center mb-16">
+            <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-12 relative z-10">
+                {/* Hero Header — full first-screen fold so search sits below */}
+                <div className="min-h-[calc(100vh-7rem)] flex flex-col justify-center w-full text-center pb-10">
                     <FadeIn delay={0.1}>
-                        <h1 className="text-[clamp(2.5rem,8vw,5.5rem)] font-black text-[var(--text-primary)] leading-[0.9] tracking-tighter mb-6">
+                        <h1 className="text-[clamp(3.1rem,10.5vw,8.5rem)] font-heading text-white leading-[0.85] tracking-[-0.04em] uppercase mb-10">
                             Bigger than hunger.<br />
-                            <span className="text-brand-500 drop-shadow-md">Closer than a line.</span>
+                            <span className="text-[#FF4D00]">Closer than a line.</span>
                         </h1>
-                        <p className="text-xl text-[var(--text-muted)] font-medium max-w-2xl mx-auto leading-relaxed">
-                            Skip the wait. Real-time patterns, instant clicks, and zero friction for SRM campus.
-                        </p>
+                        <div className="w-full border-t-2 border-[#262626] pt-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                            <p className="text-xs sm:text-sm font-mono-label font-bold text-white/80 uppercase tracking-[0.15em] flex items-center gap-2">
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#FF4D00] inline-block animate-pulse" />
+                                LIVE ON CAMPUS
+                            </p>
+
+                            <button
+                                type="button"
+                                onClick={() => document.getElementById('campus-search')?.scrollIntoView({ behavior: 'smooth' })}
+                                aria-label="Scroll to search"
+                                className="relative w-[144px] h-[144px] flex-shrink-0 flex items-center justify-center select-none rounded-full bg-black border-2 border-[#FF4D00] shadow-[0_0_25px_rgba(255,77,0,0.2)] hover:scale-105 transition-transform cursor-pointer"
+                            >
+                                <svg viewBox="0 0 144 144" className="w-[144px] h-[144px] animate-spin-slow">
+                                    <defs>
+                                        <path id="scrollCirclePathHero" d="M 72, 72 m -52, 0 a 52,52 0 1,1 104,0 a 52,52 0 1,1 -104,0" />
+                                    </defs>
+                                    <text fill="#FFFFFF" fontSize="10.5" fontWeight="700" fontFamily="'Space Mono', monospace" letterSpacing="3.2">
+                                        <textPath href="#scrollCirclePathHero">
+                                            SCROLL DOWN • SCROLL DOWN •&nbsp;
+                                        </textPath>
+                                    </text>
+                                </svg>
+                                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                    <span className="text-[#FF4D00] font-black text-2xl">↓</span>
+                                </div>
+                            </button>
+
+                            <p className="text-xs sm:text-sm font-mono-label font-bold text-white/80 uppercase tracking-[0.15em] text-center sm:text-right">
+                                ORDER AHEAD<br className="hidden sm:block" /> SKIP THE QUEUE
+                            </p>
+                        </div>
                     </FadeIn>
                 </div>
 
                 {/* Search Bar - Center Aligned */}
-                <div className="w-full max-w-2xl mx-auto mb-20">
-                    <div className={`relative flex flex-col bg-[var(--bg-card)]/40 backdrop-blur-2xl border border-[var(--border-color)] p-2 shadow-2xl transition-all duration-500 overflow-hidden ${searchTerm ? 'rounded-[2.5rem]' : 'rounded-full'}`}>
+                <div id="campus-search" className="w-full max-w-3xl mx-auto pt-6 mb-14 scroll-mt-28">
+                    <div className="relative flex flex-col bg-[#0F0F0F] border-2 border-[#262626] p-2 shadow-[6px_6px_0_#FF4D00] transition-all duration-300 overflow-hidden">
                         <div className="flex items-center w-full">
-                            <div className="w-14 h-14 flex items-center justify-center rounded-full bg-brand-500 text-white ml-2 shadow-xl shadow-brand-500/20 group-hover:scale-105 transition-transform">
-                                <FiSearch className="w-6 h-6" />
+                            <div className="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center bg-[#FF4D00] border-2 border-black text-white ml-1 group-hover:scale-105 transition-transform">
+                                <FiSearch className="w-5 h-5 sm:w-6 sm:h-6" />
                             </div>
                             <input
                                 type="text"
@@ -385,7 +393,7 @@ const HomepageSections = ({ outlets }: { outlets: Outlet[] }) => {
                         )}
                     </div>
 
-                    <div className="flex justify-center gap-3 mt-10">
+                    <div className="flex justify-center gap-3 mt-8 font-mono-label">
                         {['Fast Delivery ⚡', 'Top Rated ⭐'].map(filter => {
                             const filterVal = filter.split(' ')[0];
                             const isActive = quickFilter === filterVal;
@@ -393,13 +401,27 @@ const HomepageSections = ({ outlets }: { outlets: Outlet[] }) => {
                                 <button
                                     key={filter}
                                     onClick={() => setQuickFilter(isActive ? null : filterVal)}
-                                    className={`px-8 py-3.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-300 flex items-center gap-3 ${isActive ? 'bg-brand-500 text-white border-brand-500 shadow-2xl shadow-brand-500/40 ring-4 ring-brand-500/10' : 'bg-white/5 border border-[var(--border-color)] text-[var(--text-muted)] hover:border-brand-500/50 hover:bg-brand-500/5 backdrop-blur-sm'}`}
+                                    className={`px-6 py-3 border-2 text-[11px] font-bold uppercase tracking-[0.15em] transition-all duration-200 flex items-center gap-2 ${isActive ? 'border-[#FF4D00] bg-[#FF4D00] text-white shadow-[4px_4px_0_#FFFFFF]' : 'border-[#262626] bg-[#0F0F0F] text-white hover:border-[#FF4D00] shadow-[2px_2px_0_#262626]'}`}
                                 >
-                                    <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white' : 'bg-brand-500'} animate-pulse`} />
+                                    <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white' : 'bg-[#FF4D00]'} animate-pulse`} />
                                     {filter}
                                 </button>
                             );
                         })}
+                    </div>
+
+                    {/* KINETIC ORANGE MARQUEE */}
+                    <div className="mt-10 mb-4">
+                        <div className="w-full bg-black border-2 border-[#262626] overflow-hidden py-3 shadow-[6px_6px_0_#FF4D00]">
+                            <div className="animate-marquee-left whitespace-nowrap font-heading text-lg sm:text-xl text-[#FF4D00] tracking-tight">
+                                <span className="mx-4">SKIP THE QUEUE • ORDER AHEAD • ACE-D-COMIDA • LIVE CAMPUS KITCHENS •</span>
+                                <span className="mx-4">SKIP THE QUEUE • ORDER AHEAD • ACE-D-COMIDA • LIVE CAMPUS KITCHENS •</span>
+                            </div>
+                            <div className="animate-marquee-right whitespace-nowrap font-mono-label text-xs sm:text-sm text-white/60 uppercase tracking-widest mt-1">
+                                <span className="mx-4">ZERO WAIT • QR PICKUP • REAL-TIME TRACKING • EARN XP •</span>
+                                <span className="mx-4">ZERO WAIT • QR PICKUP • REAL-TIME TRACKING • EARN XP •</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

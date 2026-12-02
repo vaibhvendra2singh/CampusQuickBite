@@ -139,7 +139,7 @@ const OrderLiveStatus = () => {
     const blinkIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const startTabBlink = (message: string) => {
         let isOriginal = false;
-        const original = 'CampusBites — Order Status';
+        const original = 'ACE-D-COMIDA — Order Status';
         if (blinkIntervalRef.current) clearInterval(blinkIntervalRef.current);
         blinkIntervalRef.current = setInterval(() => {
             document.title = isOriginal ? original : `🔔 ${message}`;
@@ -152,9 +152,9 @@ const OrderLiveStatus = () => {
     };
 
     useEffect(() => {
-        document.title = 'CampusBites — Order Status';
+        document.title = 'ACE-D-COMIDA — Order Status';
         return () => {
-            document.title = 'CampusBites';
+            document.title = 'ACE-D-COMIDA';
             if (blinkIntervalRef.current) clearInterval(blinkIntervalRef.current);
         };
     }, []);
@@ -177,7 +177,7 @@ const OrderLiveStatus = () => {
                 startTabBlink(label);
 
                 if ('Notification' in window && Notification.permission === 'granted') {
-                    new Notification('CampusBites', {
+                    new Notification('ACE-D-COMIDA', {
                         body: label,
                         icon: '/favicon.ico',
                     });

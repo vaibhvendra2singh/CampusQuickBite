@@ -49,7 +49,7 @@ const InstallPrompt = () => {
                                 <IoDownloadOutline />
                             </div>
                             <div>
-                                <h3 className="text-white font-bold text-sm">Install CampusQuickBite</h3>
+                                <h3 className="text-white font-bold text-sm">Install ACE-D-COMIDA</h3>
                                 <p className="text-white/60 text-xs">Fast access & real push notifications</p>
                             </div>
                         </div>

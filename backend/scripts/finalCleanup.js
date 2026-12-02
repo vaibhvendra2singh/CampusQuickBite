@@ -6,7 +6,7 @@ const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const supabase = createClient(url, key);
 
 async function cleanData() {
-    console.log('--- CAMPUSBITE DATABASE CLEANUP (UUID Edition) ---');
+    console.log('--- ACE-D-COMIDA DATABASE CLEANUP (UUID Edition) ---');
 
     // Order matters due to foreign key constraints
     const tables = [

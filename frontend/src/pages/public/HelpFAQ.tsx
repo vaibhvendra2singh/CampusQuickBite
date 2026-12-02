@@ -5,7 +5,7 @@ const HelpFAQ = () => {
  <div className="max-w-4xl mx-auto py-10 px-4 animate-none">
  <h1 className="text-4xl font-bold text-[var(--text-primary)] mb-6">Help Center</h1>
  <p className="text-[var(--text-muted)] text-lg mb-8 leading-relaxed">
- Welcome to the CampusBite Help Center. Here you’ll find answers to common questions about ordering food, managing your account, and using the platform.
+ Welcome to the ACE-D-COMIDA Help Center. Here you’ll find answers to common questions about ordering food, managing your account, and using the platform.
  </p>
  <div className="bg-brand-50 dark:bg-brand-500/10 border border-brand-100 dark:border-brand-500/20 rounded-xl p-5 mb-10 text-[var(--text-primary)]">
  If you cannot find the answer you need, please <a href="/contact" className="text-brand-500 font-semibold ">contact our support team</a>.
@@ -17,7 +17,7 @@ const HelpFAQ = () => {
  <div>
  <h3 className="text-lg font-bold text-[var(--text-primary)] mb-3">How do I place an order?</h3>
  <ol className="list-decimal list-inside space-y-2 text-[var(--text-muted)] ml-2">
- <li>Log in to your CampusBite account.</li>
+ <li>Log in to your ACE-D-COMIDA account.</li>
  <li>Browse the list of available campus vendors.</li>
  <li>Select a vendor to view their menu.</li>
  <li>Add food items to your cart.</li>
@@ -49,7 +49,7 @@ const HelpFAQ = () => {
 
  <div>
  <h3 className="text-lg font-bold text-[var(--text-primary)] mb-3">What payment methods are accepted?</h3>
- <p className="mb-2 text-[var(--text-muted)]">CampusBite may support:</p>
+ <p className="mb-2 text-[var(--text-muted)]">ACE-D-COMIDA may support:</p>
  <ul className="list-disc list-inside space-y-1 text-[var(--text-muted)] ml-2">
  <li>Online payment gateways</li>
  <li>Campus payment systems</li>
@@ -62,7 +62,7 @@ const HelpFAQ = () => {
  <ol className="list-decimal list-inside space-y-2 text-[var(--text-muted)] ml-2">
  <li>Check your receipt in Order History</li>
  <li>Contact the vendor</li>
- <li>If unresolved contact CampusBite Support with your Order ID</li>
+ <li>If unresolved contact ACE-D-COMIDA Support with your Order ID</li>
  </ol>
  </div>
 

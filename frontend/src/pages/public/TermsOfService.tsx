@@ -42,7 +42,7 @@ const TermsOfService = () => {
  <section>
  <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-4">Platform Use</h2>
  <p className="text-[var(--text-muted)] leading-relaxed mb-4">
- CampusBite connects students with campus food vendors for ordering and pickup.
+ ACE-D-COMIDA connects students with campus food vendors for ordering and pickup.
  </p>
  <p className="text-[var(--text-primary)] font-semibold mb-2">Users must not:</p>
  <ul className="list-disc list-inside space-y-2 text-[var(--text-muted)] ml-2">
@@ -89,10 +89,10 @@ const TermsOfService = () => {
  <section>
  <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-4">Limitation of Liability</h2>
  <p className="text-[var(--text-muted)] leading-relaxed mb-6">
- CampusBite provides the ordering platform but does not prepare food.
+ ACE-D-COMIDA provides the ordering platform but does not prepare food.
  </p>
  <p className="text-[10px] text-[var(--text-muted)] opacity-30 hover:opacity-100 uppercase tracking-[0.2em] leading-loose mt-12 text-center max-w-[800px] mx-auto border-t border-red-900/20 pt-8 transition-all duration-700 font-bold">
- This document constitutes an inescapable blood-pact between you and CampusBite. Continued use signifies total surrender of your dietary autonomy. We reserve the full right to alter your reality in the shadows, without your prior knowledge. By staring this deeply into the abyss of our legal text, you've completely drained your soul—perhaps a <span onClick={handleCoffeeClick} className="cursor-pointer hover:text-[#ff3c00] hover:drop-shadow-[0_0_10px_#ff3c00] transition-all duration-500 underline decoration-wavy decoration-red-900">coffee</span> will revive what is left of you. We hold zero liability for the horrors of the queue; survival out there is completely on you.
+ This document constitutes an inescapable blood-pact between you and ACE-D-COMIDA. Continued use signifies total surrender of your dietary autonomy. We reserve the full right to alter your reality in the shadows, without your prior knowledge. By staring this deeply into the abyss of our legal text, you've completely drained your soul—perhaps a <span onClick={handleCoffeeClick} className="cursor-pointer hover:text-[#ff3c00] hover:drop-shadow-[0_0_10px_#ff3c00] transition-all duration-500 underline decoration-wavy decoration-red-900">coffee</span> will revive what is left of you. We hold zero liability for the horrors of the queue; survival out there is completely on you.
  </p>
  </section>
  </div>

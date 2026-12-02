@@ -165,6 +165,8 @@ export const getAllUsers = async (req: AuthRequest, res: Response): Promise<void
             profilePic: u.profile_pic,
             isBanned: u.is_banned || false,
             isFrozen: u.is_frozen || false,
+            isApproved: u.role === ROLES.OWNER ? u.is_email_verified === true : true,
+            isEmailVerified: u.is_email_verified ?? false,
             createdAt: u.created_at
         }));
 
@@ -202,16 +204,22 @@ export const updateUserRole = async (req: AuthRequest, res: Response): Promise<v
 export const toggleUserStatus = async (req: AuthRequest, res: Response): Promise<void> => {
     try {
         const { id } = req.params;
-        const { is_banned, is_frozen, statusType, field, value } = req.body;
+        const { is_banned, is_frozen, is_approved, is_email_verified, statusType, field, value } = req.body;
 
         let updatePayload: any = {};
         if (is_banned !== undefined) updatePayload.is_banned = is_banned;
         if (is_frozen !== undefined) updatePayload.is_frozen = is_frozen;
+        if (is_approved !== undefined) updatePayload.is_email_verified = is_approved;
+        if (is_email_verified !== undefined) updatePayload.is_email_verified = is_email_verified;
 
         if (Object.keys(updatePayload).length === 0) {
             const activeField = field || statusType;
             if (activeField) {
-                const key = (activeField === 'isBanned' || activeField === 'is_banned') ? 'is_banned' : 'is_frozen';
+                const key = (activeField === 'isBanned' || activeField === 'is_banned')
+                    ? 'is_banned'
+                    : (activeField === 'isApproved' || activeField === 'is_approved' || activeField === 'isEmailVerified' || activeField === 'is_email_verified')
+                        ? 'is_email_verified'
+                        : 'is_frozen';
                 updatePayload[key] = value;
             }
         }

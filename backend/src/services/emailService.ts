@@ -12,9 +12,9 @@ export const sendPasswordResetEmail = async (toEmail: string, token: string): Pr
     const resetLink = `${process.env.FRONTEND_URL || 'http://localhost:5173'}/forgot-password?token=${token}`;
 
     const mailOptions = {
-        from: `"CampusBite 🍔" <${process.env.EMAIL_USER}>`,
+        from: `"ACE-D-COMIDA 🍔" <${process.env.EMAIL_USER}>`,
         to: toEmail,
-        subject: '🔐 Reset Your CampusBite Password',
+        subject: '🔐 Reset Your ACE-D-COMIDA Password',
         html: `
         <!DOCTYPE html>
         <html>
@@ -42,11 +42,11 @@ export const sendPasswordResetEmail = async (toEmail: string, token: string): Pr
                 <div class="header">
                     <div class="logo">CB</div>
                     <h1>Reset Your Password</h1>
-                    <p>CampusBite — Campus Food Ordering</p>
+                    <p>ACE-D-COMIDA — Campus Food Ordering</p>
                 </div>
                 <div class="body">
                     <p>Hey there 👋,</p>
-                    <p>We received a request to reset your CampusBite account password. Use the token below on the reset page, or click the button to go directly.</p>
+                    <p>We received a request to reset your ACE-D-COMIDA account password. Use the token below on the reset page, or click the button to go directly.</p>
                     
                     <p style="color:#F0EDEA; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Your Reset Token</p>
                     <div class="token-box">${token}</div>
@@ -56,7 +56,7 @@ export const sendPasswordResetEmail = async (toEmail: string, token: string): Pr
                     <p class="note">⏱ This token expires in <strong style="color:#F0EDEA">30 minutes</strong>. If you didn't request this, you can safely ignore this email — your password won't change.</p>
                 </div>
                 <div class="footer">
-                    <p>© ${new Date().getFullYear()} CampusBite · Bennett University · All rights to your appetite.</p>
+                    <p>© ${new Date().getFullYear()} ACE-D-COMIDA · Bennett University · All rights to your appetite.</p>
                 </div>
             </div>
         </body>
@@ -69,9 +69,9 @@ export const sendPasswordResetEmail = async (toEmail: string, token: string): Pr
 
 export const sendSignupOTPEmail = async (toEmail: string, otp: string): Promise<void> => {
     const mailOptions = {
-        from: `"CampusBite 🍔" <${process.env.EMAIL_USER}>`,
+        from: `"ACE-D-COMIDA 🍔" <${process.env.EMAIL_USER}>`,
         to: toEmail,
-        subject: '🔐 Verify Your CampusBite Account',
+        subject: '🔐 Verify Your ACE-D-COMIDA Account',
         html: `
         <!DOCTYPE html>
         <html>
@@ -98,7 +98,7 @@ export const sendSignupOTPEmail = async (toEmail: string, otp: string): Promise<
                 <div class="header">
                     <div class="logo">CB</div>
                     <h1>Verify Your Email</h1>
-                    <p>CampusBite — Campus Food Ordering</p>
+                    <p>ACE-D-COMIDA — Campus Food Ordering</p>
                 </div>
                 <div class="body">
                     <p>Welcome to the campus food revolution! 🍔</p>
@@ -109,7 +109,7 @@ export const sendSignupOTPEmail = async (toEmail: string, otp: string): Promise<
                     <p class="note">This code is valid for <strong style="color:#F0EDEA">10 minutes</strong>. If you didn't create an account, you can safely ignore this email.</p>
                 </div>
                 <div class="footer">
-                    <p>© ${new Date().getFullYear()} CampusBite · Bennett University · Skipped queues await!</p>
+                    <p>© ${new Date().getFullYear()} ACE-D-COMIDA · Bennett University · Skipped queues await!</p>
                 </div>
             </div>
         </body>

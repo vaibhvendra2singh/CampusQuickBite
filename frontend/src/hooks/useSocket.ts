@@ -34,7 +34,7 @@ export const useSocket = () => {
                 showToast(data.message, 'info');
 
                 if ('Notification' in window && Notification.permission === 'granted') {
-                    new Notification('CampusQuickBite Update', {
+                    new Notification('ACE-D-COMIDA Update', {
                         body: data.message,
                         icon: '/logo192.png'
                     });

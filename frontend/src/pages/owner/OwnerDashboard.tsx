@@ -663,7 +663,7 @@ const OwnerDashboard = () => {
                                             ).join('') || '';
                                             w.document.write(`<!DOCTYPE html><html><head><title>Order #${order.id}</title><style>body{font-family:monospace;padding:20px;max-width:320px;margin:auto}hr{border:1px dashed #999}table{width:100%}th{border-bottom:1px solid #ccc;text-align:left;padding:4px 8px}@media print{body{padding:0}}</style></head><body>
                                                 <h2 style="text-align:center;margin:0">ORDER TICKET</h2>
-                                                <p style="text-align:center;margin:4px 0;font-size:12px">${outlet?.name || 'CampusBite'}</p>
+                                                <p style="text-align:center;margin:4px 0;font-size:12px">${outlet?.name || 'ACE-D-COMIDA'}</p>
                                                 <hr/>
                                                 <p><b>Order #${order.id}</b> &nbsp; ${order.status}</p>
                                                 <p>Customer: ${order.user?.name || 'Guest'}</p>

@@ -11,7 +11,7 @@ self.addEventListener('push', function (event) {
             tag: payload.tag || 'default'
         };
 
-        const title = payload.title || "Campus Bites Notification";
+        const title = payload.title || "ACE-D-COMIDA Notification";
 
         event.waitUntil(
             self.registration.showNotification(title, options)

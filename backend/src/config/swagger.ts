@@ -4,10 +4,10 @@ const options: swaggerJSDoc.Options = {
     definition: {
         openapi: '3.0.3',
         info: {
-            title: 'CampusBite API',
+            title: 'ACE-D-COMIDA API',
             version: '1.0.0',
             description: `
-## CampusBite REST API
+## ACE-D-COMIDA REST API
 
 Campus food ordering platform API. Supports three roles:
 
@@ -25,14 +25,14 @@ Authorization: Bearer <your-jwt-token>
 Access tokens expire in **15 minutes**. Use \`POST /api/v1/auth/refresh\` to get a new access token using the refresh token stored in an \`HttpOnly\` cookie.
             `.trim(),
             contact: {
-                name: 'CampusBite Support',
-                email: 'support@campusbite.app',
+                name: 'ACE-D-COMIDA Support',
+                email: 'support@ace-d-comida.app',
             },
             license: { name: 'MIT' },
         },
         servers: [
             { url: 'http://localhost:5001', description: 'Local Development' },
-            { url: 'https://api.campusbite.app', description: 'Production' },
+            { url: 'https://api.ace-d-comida.app', description: 'Production' },
         ],
         components: {
             securitySchemes: {

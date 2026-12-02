@@ -1,4 +1,4 @@
-title = "Custom Gitleaks Config for CampusQuickBite"
+title = "Custom Gitleaks Config for ACE-D-COMIDA"
 
 [allowlist]
 description = "Allowlist for example files"

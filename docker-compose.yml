@@ -1,5 +1,5 @@
 # ============================================================
-# CampusBite — Docker Compose
+# ACE-D-COMIDA — Docker Compose
 # ============================================================
 # Usage:
 #   1. cp .env.example .env && fill in SUPABASE_URL, etc.
@@ -18,7 +18,7 @@ volumes:
 
 # ── Internal network ──────────────────────────────────────────────────────────
 networks:
-  campusbite_net:
+  ace_d_comida_net:
     driver: bridge
 
 # ── Services ──────────────────────────────────────────────────────────────────
@@ -26,13 +26,13 @@ services:
   # ── Redis (Cache) ────────────────────────────────────────────────────────────
   redis:
     image: redis:7-alpine
-    container_name: campusbite_redis
+    container_name: ace_d_comida_redis
     restart: unless-stopped
     volumes:
       - redis_data:/data
     command: redis-server --appendonly yes --maxmemory 128mb --maxmemory-policy allkeys-lru
     networks:
-      - campusbite_net
+      - ace_d_comida_net
     # Redis is NOT exposed to the host for security — only the backend can reach it
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -45,7 +45,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: campusbite_backend
+    container_name: ace_d_comida_backend
     restart: unless-stopped
     depends_on:
       redis:
@@ -80,7 +80,7 @@ services:
     ports:
       - "5001:5001"
     networks:
-      - campusbite_net
+      - ace_d_comida_net
     volumes:
       - ./backend/logs:/app/logs  # Persist logs outside the container
     healthcheck:
@@ -100,7 +100,7 @@ services:
         VITE_API_URL: ${VITE_API_URL:-http://localhost:5001}
         VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
         VITE_RAZORPAY_KEY_ID: ${VITE_RAZORPAY_KEY_ID}
-    container_name: campusbite_frontend
+    container_name: ace_d_comida_frontend
     restart: unless-stopped
     depends_on:
       backend:
@@ -108,7 +108,7 @@ services:
     ports:
       - "3000:80"
     networks:
-      - campusbite_net
+      - ace_d_comida_net
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost/index.html"]
       interval: 30s

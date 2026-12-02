@@ -928,7 +928,7 @@ export const generateReceiptImage = async (req: AuthRequest, res: Response): Pro
 
         ctx.fillStyle = '#FFFFFF';
         ctx.font = 'bold 28px "DejaVu Sans", sans-serif';
-        ctx.fillText('CAMPUSBITE', 30, 60);
+        ctx.fillText('ACE-D-COMIDA', 30, 60);
         ctx.font = '14px "DejaVu Sans", sans-serif';
         ctx.fillText('ORDER AHEAD', 30, 85);
         ctx.font = 'bold 18px "DejaVu Sans", sans-serif';
@@ -1009,7 +1009,7 @@ export const generateReceiptImage = async (req: AuthRequest, res: Response): Pro
             y += 20;
             ctx.fillText('Contact support if you need help.', width / 2, y);
         } else {
-            ctx.fillText('Thank you for ordering with CampusBite!', width / 2, y);
+            ctx.fillText('Thank you for ordering with ACE-D-COMIDA!', width / 2, y);
             y += 20;
             ctx.fillText('Skip the queue, pick up when ready.', width / 2, y);
         }
@@ -1017,7 +1017,7 @@ export const generateReceiptImage = async (req: AuthRequest, res: Response): Pro
         ctx.fillStyle = '#000000';
         ctx.font = 'bold 60px "DejaVu Sans", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('CAMPUSBITE', width / 2, height - 30);
+        ctx.fillText('ACE-D-COMIDA', width / 2, height - 30);
         ctx.globalAlpha = 1.0;
         if (isCancelled) {
             ctx.save();

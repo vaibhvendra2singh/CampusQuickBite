@@ -146,6 +146,8 @@ const Login = () => {
         } catch (err: any) {
             if (err.response?.data?.error === 'ACCOUNT_NOT_VERIFIED') {
                 setError('Your email is not verified. Please check your inbox for the verification link.');
+            } else if (err.response?.data?.error === 'OWNER_PENDING_APPROVAL') {
+                setError('Your shop owner account is pending admin approval. Please wait for an administrator to approve it before logging in.');
             } else {
                 setError(err.response?.data?.error || 'Sign in failed. Please check your credentials.');
             }
@@ -155,10 +157,10 @@ const Login = () => {
     }, [email, password, enrollmentNumber, isStudent, login, navigate]);
 
     const inputClass = (hasError: boolean) =>
-        `block w-full pl-11 pr-4 py-3 bg-[var(--bg-input)] border rounded-xl text-[var(--text-primary)] font-medium placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 transition-all text-sm ${
+        `block w-full pl-11 pr-4 py-3 bg-[#141414] border-2 text-white font-medium placeholder:text-[var(--text-muted)] focus:outline-none transition-all text-sm ${
             hasError
-                ? 'border-red-500 focus:border-red-500 focus:ring-red-500/10'
-                : 'border-[var(--border-color)] focus:border-brand-500 focus:ring-brand-500/10'
+                ? 'border-red-500 focus:border-red-500'
+                : 'border-[#333333] focus:border-[#FF4D00] focus:shadow-[3px_3px_0_#FF4D00]'
         }`;
 
     const handleGoogleLogin = useCallback(async () => {
@@ -196,11 +198,11 @@ const Login = () => {
                                     userSelect: 'none',
                                 }}
                             >
-                                <span style={{ color: logoFlash ? '#00ff46' : 'var(--color-brand-500)' }}>Campus</span>Bites
+                                <span style={{ color: logoFlash ? '#00ff46' : 'var(--color-brand-500)' }}>ACE-D-</span>COMIDA
                             </div>
                             <h1 className="text-5xl xl:text-6xl font-black text-slate-800 dark:text-white tracking-tight leading-[1.1] mb-6 drop-shadow-md">
-                                Campus<br />
-                                <span className="text-brand-500">Bites</span>
+                                ACE-D-<br />
+                                <span className="text-brand-500">COMIDA</span>
                             </h1>
                             <div className="flex items-center gap-3 mb-8">
                                 <span className="px-3 py-1 bg-brand-500 text-white text-xs font-semibold rounded-md">Order Ahead</span>
@@ -225,25 +227,25 @@ const Login = () => {
 
                 <div className="w-full lg:w-1/2 flex items-center justify-center p-4 sm:p-8 lg:p-16 relative">
                     <FadeIn delay={0.3} direction="up" className="w-full max-w-md">
-                        <div className="bg-[var(--glass-bg)] backdrop-blur-2xl p-5 sm:p-8 md:p-10 rounded-[2rem] sm:rounded-[2.5rem] border border-[var(--glass-border)] shadow-2xl">
+                        <div className="bg-[#0F0F0F] p-5 sm:p-8 md:p-10 border-2 border-[#262626] shadow-[8px_8px_0_#FF4D00]">
                             <div className="mb-8">
                                 <div className="lg:hidden mb-6 mx-auto text-center" style={{ fontSize: '1.1rem', fontWeight: 900, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
-                                    <span style={{ color: 'var(--color-brand-500)' }}>Campus</span>Bites
+                                    <span style={{ color: 'var(--color-brand-500)' }}>ACE-D-</span>COMIDA
                                 </div>
                                 <h2 className="text-3xl font-bold text-[var(--text-primary)] tracking-tight mb-2">Sign in</h2>
-                                <p className="text-sm text-[var(--text-muted)]">Welcome back to Campus Bites</p>
+                                <p className="text-sm text-[var(--text-muted)]">Welcome back to ACE-D-COMIDA</p>
                             </div>
 
                             <div className="mb-6">
                                 <p className="text-sm font-medium text-[var(--text-secondary)] mb-2">Sign in as<span className="ml-1 text-red-500">*</span></p>
-                                <div className="grid grid-cols-2 gap-3">
+                                <div className="grid grid-cols-2 gap-3 font-mono-label">
                                     <button
                                         type="button"
                                         onClick={() => handleRoleChange('STUDENT')}
-                                        className={`py-2.5 px-4 rounded-xl border font-semibold text-sm transition-all ${
+                                        className={`py-2.5 px-4 border-2 font-bold text-xs uppercase tracking-wider transition-all ${
                                             loginAs === 'STUDENT'
-                                                ? 'border-brand-500 bg-brand-500/8 text-brand-500'
-                                                : 'border-[var(--border-color)] bg-[var(--bg-input)] text-[var(--text-secondary)]'
+                                                ? 'border-[#FF4D00] bg-[#FF4D00] text-white shadow-[3px_3px_0_#FFFFFF]'
+                                                : 'border-[#333333] bg-[#141414] text-white hover:border-[#FF4D00]'
                                         }`}
                                     >
                                         🎓 Student
@@ -251,10 +253,10 @@ const Login = () => {
                                     <button
                                         type="button"
                                         onClick={() => handleRoleChange('SHOP_OWNER')}
-                                        className={`py-2.5 px-4 rounded-xl border font-semibold text-sm transition-all ${
+                                        className={`py-2.5 px-4 border-2 font-bold text-xs uppercase tracking-wider transition-all ${
                                             loginAs === 'SHOP_OWNER'
-                                                ? 'border-brand-500 bg-brand-500/8 text-brand-500'
-                                                : 'border-[var(--border-color)] bg-[var(--bg-input)] text-[var(--text-secondary)]'
+                                                ? 'border-[#FF4D00] bg-[#FF4D00] text-white shadow-[3px_3px_0_#FFFFFF]'
+                                                : 'border-[#333333] bg-[#141414] text-white hover:border-[#FF4D00]'
                                         }`}
                                     >
                                         🏪 Shop Owner
@@ -277,7 +279,7 @@ const Login = () => {
                                     type="button"
                                     onClick={handleGoogleLogin}
                                     disabled={isLoading}
-                                    className="w-full flex justify-center items-center py-3 px-4 bg-[var(--bg-input)] border border-[var(--border-color)] rounded-xl text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--glass-border)] transition-all group mb-4"
+                                    className="w-full flex justify-center items-center py-3 px-4 bg-[#141414] border-2 border-[#333333] text-sm font-mono-label font-bold uppercase tracking-wider text-white hover:border-[#FF4D00] hover:text-[#FF4D00] transition-all shadow-[3px_3px_0_#262626] group mb-4"
                                 >
                                     <FcGoogle className="mr-3 h-5 w-5" />
                                     Sign in with Google

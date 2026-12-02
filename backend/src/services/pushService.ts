@@ -4,7 +4,7 @@ import path from 'path';
 
 const vapidPublicKey = process.env.VAPID_PUBLIC_KEY;
 const vapidPrivateKey = process.env.VAPID_PRIVATE_KEY;
-const vapidEmail = process.env.VAPID_EMAIL || 'mailto:developer@campusbites.test';
+const vapidEmail = process.env.VAPID_EMAIL || 'mailto:developer@ace-d-comida.test';
 
 let vapidKeys: { publicKey: string, privateKey: string };
 

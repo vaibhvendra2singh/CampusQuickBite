@@ -1,5 +1,5 @@
 -- ===========================================================
--- CampusBite — Campus Food Ordering System
+-- ACE-D-COMIDA — Campus Food Ordering System
 -- Drops and recreates all data for a clean setup
 -- ===========================================================
 

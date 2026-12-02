@@ -104,7 +104,7 @@ const OwnerOrderHistory = () => {
   if (!receiptUrl) return;
   const a = document.createElement('a');
   a.href = receiptUrl;
-  a.download = `CampusBite_Receipt_${downloadingReceiptId || 'order'}.png`;
+  a.download = `ACE-D-COMIDA_Receipt_${downloadingReceiptId || 'order'}.png`;
   a.click();
  };
 

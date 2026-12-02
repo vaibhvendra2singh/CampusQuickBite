@@ -5,8 +5,8 @@ export function Background() {
     const { viewport } = useThree();
     const isMobile = viewport.width < 5;
 
-    const primaryColor = "#ffffff";
-    const dustColor = "#4ade80";
+    const primaryColor = "#FFFFFF";
+    const dustColor = "#FF4D00";
 
     return (
         <group>
@@ -39,7 +39,7 @@ export function Background() {
             </Float>
 
             <ambientLight intensity={0.4} />
-            <fog attach="fog" args={['#0D0C0B', 10, 30]} />
+            <fog attach="fog" args={['#000000', 10, 30]} />
         </group>
     );
 }

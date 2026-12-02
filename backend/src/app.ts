@@ -30,7 +30,7 @@ import { ProfilingIntegration } from '@sentry/profiling-node';
 
 const app = express();
 app.use(morgan('dev')); // Added for request logging
-console.log('--- CAMPUS BITE BACKEND HEARTBEAT ---');
+console.log('--- ACE-D-COMIDA BACKEND HEARTBEAT ---');
 
 const allowedOrigins = (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
     if (!origin) {

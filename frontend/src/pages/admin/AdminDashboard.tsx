@@ -149,7 +149,7 @@ const AdminDashboard = () => {
         const blob = new Blob([csv], { type: 'text/csv' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `campusbite_users_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.download = `ace_d_comida_users_${new Date().toISOString().slice(0, 10)}.csv`;
         a.click();
         showToast(`Exported ${users.length} users to CSV`, 'success');
     };
@@ -225,7 +225,7 @@ const AdminDashboard = () => {
         const blob = new Blob([csv], { type: 'text/csv' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `campusbite_ledger_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.download = `ace_d_comida_ledger_${new Date().toISOString().slice(0, 10)}.csv`;
         a.click();
         showToast(`Exported ${visibleOrders.length} orders to CSV`, 'success');
     };
@@ -473,10 +473,10 @@ const AdminDashboard = () => {
         }
     };
 
-    const handleToggleUserStatus = async (userId: string, type: 'is_banned' | 'is_frozen', value: boolean) => {
+    const handleToggleUserStatus = async (userId: string, type: 'is_banned' | 'is_frozen' | 'is_approved', value: boolean) => {
         try {
             await api.put(`/users/${userId}/status`, { [type]: value });
-            showToast(`User status updated.`, 'success');
+            showToast(type === 'is_approved' ? (value ? 'Shop owner approved!' : 'Owner approval revoked.') : `User status updated.`, 'success');
             fetchUsers();
         } catch (error) {
             showToast('Failed to update user status.', 'error');
@@ -695,6 +695,8 @@ const AdminDashboard = () => {
                                                             <span className="text-indigo-500 bg-indigo-50 px-2 py-1 rounded">PROTECTED</span>
                                                         ) : user.isBanned ? (
                                                             <span className="text-red-500 bg-red-50 px-2 py-1 rounded">BANNED</span>
+                                                        ) : user.role === 'SHOP_OWNER' && user.isApproved === false ? (
+                                                            <span className="text-amber-600 bg-amber-50 dark:bg-amber-500/10 px-2 py-1 rounded">PENDING APPROVAL</span>
                                                         ) : user.isFrozen ? (
                                                             <span className="text-orange-500 bg-orange-50 px-2 py-1 rounded">FROZEN</span>
                                                         ) : (
@@ -710,6 +712,16 @@ const AdminDashboard = () => {
                                                             </div>
                                                         ) : (
                                                             <div className="flex items-center justify-end space-x-2 transition-all">
+                                                                {user.role === 'SHOP_OWNER' && user.isApproved === false && (
+                                                                    <button
+                                                                        onClick={() => handleToggleUserStatus(user.id, 'is_approved', true)}
+                                                                        className="px-2.5 py-1.5 rounded-lg border bg-emerald-500 text-white border-emerald-500 hover:bg-emerald-600 shadow-sm transition-all text-xs font-bold flex items-center gap-1"
+                                                                        title="Approve Shop Owner"
+                                                                    >
+                                                                        <FiCheckCircle className="w-3.5 h-3.5" />
+                                                                        Approve
+                                                                    </button>
+                                                                )}
                                                                 {user.isBanned ? (
                                                                     <button
                                                                         onClick={() => handleToggleUserStatus(user.id, 'is_banned', false)}
@@ -1502,7 +1514,7 @@ const AdminDashboard = () => {
 
             <div className="mt-20 pt-12 border-t border-[var(--border-color)]">
                 <div className="flex items-center justify-between text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-[0.2em]">
-                    <span>CampusQuickBite v2.0 • Admin Control Subsystem</span>
+                    <span>ACE-D-COMIDA v2.0 • Admin Control Subsystem</span>
                     <span>System Status: <span className="text-green-500">NOMINAL</span></span>
                 </div>
             </div>
@@ -1640,7 +1652,7 @@ const AdminDashboard = () => {
                                     const csvData = outlets.map(o => `"${o.name}","${o.location}",${outletStats[o.id]?.totalOrders || 0},${outletStats[o.id]?.totalRevenue || 0}`).join('\n');
                                     const blob = new Blob([csvHeader + csvData], { type: 'text/csv' });
                                     const url = URL.createObjectURL(blob);
-                                    const a = document.createElement('a'); a.href = url; a.download = 'campusbite-system-report.csv'; a.click(); URL.revokeObjectURL(url);
+                                    const a = document.createElement('a'); a.href = url; a.download = 'ace-d-comida-system-report.csv'; a.click(); URL.revokeObjectURL(url);
                                     showToast('System report generated & downloaded.', 'success'); setIsSettingsModalOpen(false);
                                 }}>
                                     <div className="flex items-center space-x-3">

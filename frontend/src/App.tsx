@@ -140,6 +140,7 @@ const AuthCallback = () => {
 
 const Header = React.memo(() => {
     const navigate = useNavigate();
+    const location = useLocation();
     const { user, logout } = useAuth();
     const { items } = useCart();
     const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -149,46 +150,69 @@ const Header = React.memo(() => {
         navigate('/login', { replace: true });
     };
 
+    const isActive = (path: string) => location.pathname === path;
+
     return (
         <header
-            className="fixed top-4 md:top-8 left-1/2 -translate-x-1/2 z-[60] w-[96%] max-w-5xl px-2 sm:px-3 py-2 sm:py-3 bg-[var(--glass-bg)] backdrop-blur-3xl border border-[var(--glass-border)] rounded-[2rem] sm:rounded-[2.5rem] transition-all duration-300 flex items-center justify-between gap-2 md:gap-8"
-            style={{ boxShadow: '0 4px 24px rgba(37,99,235,0.10), 0 1px 4px rgba(37,99,235,0.06)' }}
+            className="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 z-[60] w-[96%] max-w-5xl px-3 sm:px-4 py-2 sm:py-2.5 bg-black text-white border-2 border-black rounded-full transition-all duration-300 flex items-center justify-between gap-2 md:gap-6"
+            style={{ boxShadow: '0 8px 28px rgba(0, 0, 0, 0.35)' }}
         >
             <Link
                 to="/"
-                className="flex items-center gap-0.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl flex-shrink-0 select-none"
+                className="flex items-center gap-0.5 px-2.5 sm:px-3.5 py-1.5 rounded-full flex-shrink-0 select-none bg-[#141414] border border-[#333333] hover:border-[#FF4D00] transition-colors"
                 style={{
-                    background: 'rgba(37,99,235,0.08)',
-                    border: '1px solid rgba(37,99,235,0.18)',
-                    fontWeight: 900,
-                    fontSize: '0.9rem',
+                    fontFamily: "'Archivo Black', sans-serif",
+                    fontSize: '0.85rem',
                     letterSpacing: '-0.03em',
                 }}
             >
-                <span style={{ color: 'var(--color-brand-500)' }}>Campus</span>
-                <span style={{ color: 'var(--text-primary)' }}>Bites</span>
+                <span className="text-[#FF4D00]">ACE-D-</span>
+                <span className="text-white">COMIDA</span>
             </Link>
 
             {user?.role === 'STUDENT' && (
-                <div className="flex items-center gap-1 sm:gap-2 md:gap-3 flex-1 justify-center min-w-0">
-                    <Link to="/" className="nav-icon-btn !p-2 sm:!p-2.5" title="Board">
+                <div className="flex items-center gap-1 sm:gap-2 md:gap-2.5 flex-1 justify-center min-w-0 font-mono-label">
+                    <Link
+                        to="/"
+                        className={`nav-icon-btn !p-2 sm:!p-2.5 ${isActive('/') ? '!bg-[#FF4D00] !border-[#FF4D00] !text-black' : ''}`}
+                        title="Board"
+                    >
                         <FiServer className="w-4 h-4 sm:w-5 sm:h-5" />
                     </Link>
-                    <Link to="/restaurants" className="nav-icon-btn !p-2 sm:!p-2.5" title="Explore">
+                    <Link
+                        to="/restaurants"
+                        className={`nav-icon-btn !p-2 sm:!p-2.5 ${isActive('/restaurants') ? '!bg-[#FF4D00] !border-[#FF4D00] !text-black' : ''}`}
+                        title="Explore"
+                    >
                         <FiCompass className="w-4 h-4 sm:w-5 sm:h-5" />
                     </Link>
-                    <Link to="/orders/history" className="nav-icon-btn !p-2 sm:!p-2.5" title="History">
+                    <Link
+                        to="/orders/history"
+                        className={`nav-icon-btn !p-2 sm:!p-2.5 ${isActive('/orders/history') ? '!bg-[#FF4D00] !border-[#FF4D00] !text-black' : ''}`}
+                        title="History"
+                    >
                         <FiShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
                     </Link>
-                    <Link to="/leaderboard" className="nav-icon-btn !p-2 sm:!p-2.5 text-amber-500" title="Elite">
+                    <Link
+                        to="/leaderboard"
+                        className={`nav-icon-btn !p-2 sm:!p-2.5 ${isActive('/leaderboard') ? '!bg-[#FF4D00] !border-[#FF4D00] !text-black' : '!text-[#FF4D00]'}`}
+                        title="Elite"
+                    >
                         <FiAward className="w-4 h-4 sm:w-5 sm:h-5" />
-                        <div className="absolute top-0 right-0 w-2 h-2 bg-amber-500 rounded-full border border-white dark:border-slate-900 animate-pulse-subtle"></div>
+                        <div className="absolute top-0 right-0 w-2 h-2 bg-[#FF4D00] rounded-full border border-black animate-pulse-subtle"></div>
                     </Link>
-                    <Link to="/cart" className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 md:py-4 bg-brand-500 rounded-full text-white font-black text-xs sm:text-sm shadow-xl shadow-brand-500/30 mx-1 relative transition-transform flex-shrink-0">
+                    <Link
+                        to="/cart"
+                        className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 md:px-5 py-2 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm mx-1 relative transition-transform hover:scale-105 flex-shrink-0 border ${
+                            isActive('/cart')
+                                ? 'bg-white text-black border-white'
+                                : 'bg-[#FF4D00] text-white border-[#FF4D00] hover:bg-white hover:text-black'
+                        }`}
+                    >
                         <FiShoppingCart className="w-4 h-4 sm:w-5 sm:h-5" />
-                        <span className="hidden sm:inline uppercase tracking-widest text-[10px] sm:text-xs">Cart</span>
+                        <span className="hidden sm:inline uppercase tracking-widest text-[10px] sm:text-xs font-mono-label">Cart</span>
                         {items.length > 0 && (
-                            <span className="absolute -top-1.5 -right-1.5 w-5 h-5 sm:w-6 sm:h-6 bg-red-600 border-2 border-[var(--bg-card)] text-white text-[9px] sm:text-[10px] font-black flex items-center justify-center rounded-full shadow-lg">
+                            <span className="absolute -top-1.5 -right-1.5 w-5 h-5 sm:w-6 sm:h-6 bg-black border-2 border-[#FF4D00] text-white text-[9px] sm:text-[10px] font-black flex items-center justify-center rounded-full">
                                 {items.length}
                             </span>
                         )}
@@ -199,7 +223,7 @@ const Header = React.memo(() => {
                 </div>
             )}
 
-            <div className="flex items-center gap-1 sm:gap-1.5 bg-[var(--nav-pill-bg)] p-1 sm:p-1.5 md:p-2 rounded-[1.5rem] sm:rounded-[2rem] shadow-sm border border-[var(--glass-border)] flex-shrink-0">
+            <div className="flex items-center gap-1 sm:gap-1.5 bg-[#141414] p-1 sm:p-1.5 rounded-full border border-[#333333] flex-shrink-0 font-mono-label">
                 {user ? (
                     <div className="flex items-center gap-1">
                         <button 
@@ -211,21 +235,21 @@ const Header = React.memo(() => {
                                     setIsProfileOpen(true);
                                 }
                             }} 
-                            className="w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-full overflow-hidden bg-brand-500/10 border-2 border-[var(--bg-card)] shadow-sm flex items-center justify-center transition-transform"
+                            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-[#FF4D00]/20 border-2 border-[#FF4D00] flex items-center justify-center transition-transform hover:scale-105"
                             title="Double click for intel"
                         >
                             {user?.profilePic ? (
                                 <img src={user.profilePic} alt={user?.name || ''} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                             ) : (
-                                <FiUser className="text-brand-600 dark:text-brand-400 w-4 h-4" />
+                                <FiUser className="text-[#FF4D00] w-4 h-4" />
                             )}
                         </button>
-                        <button onClick={handleLogout} className="p-2 sm:p-2.5 text-red-500 rounded-full bg-[var(--bg-card)] shadow-sm transition-transform bg-red-50 dark:bg-red-500/10" title="Exit">
+                        <button onClick={handleLogout} className="p-2 sm:p-2.5 text-white hover:text-[#FF4D00] rounded-full bg-[#1F1E1C] hover:bg-white/10 transition-colors" title="Exit">
                             <FiLogOut className="w-4 h-4" />
                         </button>
                     </div>
                 ) : (
-                    <Link to="/login" className="px-3 sm:px-5 py-2 sm:py-2.5 bg-slate-950 dark:bg-white text-white dark:text-slate-950 rounded-full font-black text-xs sm:text-sm uppercase tracking-widest shadow-lg">Join</Link>
+                    <Link to="/login" className="px-3 sm:px-5 py-1.5 sm:py-2 bg-[#FF4D00] text-white hover:bg-white hover:text-black rounded-full font-bold text-xs sm:text-sm uppercase tracking-widest transition-colors">Join</Link>
                 )}
             </div>
             
@@ -295,64 +319,64 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                 </React.Suspense>
             )}
 
-            <footer className="py-10 md:py-12 bg-[var(--bg-footer)] border-t-[6px] md:border-t-[8px] border-brand-500 relative z-50">
+            <footer className="py-10 md:py-12 bg-black text-white border-t-[6px] md:border-t-[8px] border-[#FF4D00] relative z-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-12">
                         <div className="sm:col-span-2">
                             <div className="flex items-center space-x-3 mb-5 md:mb-8">
-                                <div className="w-10 h-10 md:w-12 md:h-12 bg-brand-500 rounded-xl md:rounded-2xl flex items-center justify-center text-white font-black text-xl md:text-2xl shadow-xl shadow-brand-500/20">C</div>
-                                <span className="text-2xl md:text-3xl font-black text-[var(--text-primary)] tracking-tighter">Campus Bites</span>
+                                <div className="w-10 h-10 md:w-12 md:h-12 bg-[#FF4D00] border-2 border-white flex items-center justify-center text-white font-black text-xl md:text-2xl">A</div>
+                                <span className="text-2xl md:text-3xl font-heading text-white tracking-tighter">ACE-D-COMIDA</span>
                             </div>
-                            <p className="text-base md:text-lg text-[var(--text-secondary)] font-medium leading-relaxed max-w-md">
+                            <p className="text-base md:text-lg text-white/75 font-medium leading-relaxed max-w-md">
                                 We believe campus dining should be smooth. Skip the queues, grab your meal, and get back to what matters.
                             </p>
                         </div>
 
                         <div>
-                            <h4 className="text-[10px] font-black text-brand-500 uppercase tracking-widest mb-5 md:mb-8 opacity-80">Navigate</h4>
-                            <ul className="space-y-3 md:space-y-4 text-sm md:text-base text-[var(--text-primary)] font-bold">
+                            <h4 className="text-[11px] font-mono-label font-bold text-[#FF4D00] uppercase tracking-widest mb-5 md:mb-8">Navigate</h4>
+                            <ul className="space-y-3 md:space-y-4 text-sm md:text-base text-white font-mono-label font-bold">
                                 {(!user || user?.role === 'STUDENT') && (
                                     <>
-                                        <li><Link to="/" className="inline-block transition-all duration-150">Daily Feed</Link></li>
-                                        <li><Link to="/orders/history" className="inline-block transition-all duration-150">History</Link></li>
-                                        <li><Link to="/leaderboard" className="inline-block transition-all duration-150">ELITE Board</Link></li>
+                                        <li><Link to="/" className="inline-block hover:text-[#FF4D00] hover:translate-x-2 transition-all duration-150">Daily Feed</Link></li>
+                                        <li><Link to="/orders/history" className="inline-block hover:text-[#FF4D00] hover:translate-x-2 transition-all duration-150">History</Link></li>
+                                        <li><Link to="/leaderboard" className="inline-block hover:text-[#FF4D00] hover:translate-x-2 transition-all duration-150">ELITE Board</Link></li>
                                     </>
                                 )}
                                 {user?.role === 'SHOP_OWNER' && (
                                     <>
-                                        <li><Link to="/owner/dashboard" className="inline-block transition-all duration-150">Dashboard</Link></li>
-                                        <li><Link to="/owner/kitchen" className="inline-block transition-all duration-150">Kitchen View</Link></li>
-                                        <li><Link to="/owner/orders/history" className="inline-block transition-all duration-150">Order History</Link></li>
+                                        <li><Link to="/owner/dashboard" className="inline-block hover:text-[#FF4D00] hover:translate-x-2 transition-all duration-150">Dashboard</Link></li>
+                                        <li><Link to="/owner/kitchen" className="inline-block hover:text-[#FF4D00] hover:translate-x-2 transition-all duration-150">Kitchen View</Link></li>
+                                        <li><Link to="/owner/orders/history" className="inline-block hover:text-[#FF4D00] hover:translate-x-2 transition-all duration-150">Order History</Link></li>
                                     </>
                                 )}
                                 {user?.role === 'ADMIN' && (
                                     <>
-                                        <li><Link to="/admin/dashboard" className="inline-block transition-all duration-150">Admin Console</Link></li>
+                                        <li><Link to="/admin/dashboard" className="inline-block hover:text-[#FF4D00] hover:translate-x-2 transition-all duration-150">Admin Console</Link></li>
                                     </>
                                 )}
                             </ul>
                         </div>
 
                         <div>
-                            <h4 className="text-[10px] font-black text-brand-500 uppercase tracking-widest mb-5 md:mb-8 opacity-80">Support</h4>
-                            <ul className="space-y-3 md:space-y-4 text-sm md:text-base text-[var(--text-primary)] font-bold">
-                                <li><Link to="/help" className="inline-block transition-all duration-150">Get Help</Link></li>
-                                <li><Link to="/contact" className="inline-block transition-all duration-150">Talk to us</Link></li>
-                                <li><Link to="/privacy" className="inline-block transition-all duration-150">Privacy</Link></li>
-                                <li><Link to="/terms" className="inline-block transition-all duration-150">Rules of Play</Link></li>
+                            <h4 className="text-[11px] font-mono-label font-bold text-[#FF4D00] uppercase tracking-widest mb-5 md:mb-8">Support</h4>
+                            <ul className="space-y-3 md:space-y-4 text-sm md:text-base text-white font-mono-label font-bold">
+                                <li><Link to="/help" className="inline-block hover:text-[#FF4D00] hover:translate-x-2 transition-all duration-150">Get Help</Link></li>
+                                <li><Link to="/contact" className="inline-block hover:text-[#FF4D00] hover:translate-x-2 transition-all duration-150">Talk to us</Link></li>
+                                <li><Link to="/privacy" className="inline-block hover:text-[#FF4D00] hover:translate-x-2 transition-all duration-150">Privacy</Link></li>
+                                <li><Link to="/terms" className="inline-block hover:text-[#FF4D00] hover:translate-x-2 transition-all duration-150">Rules of Play</Link></li>
                             </ul>
                         </div>
                     </div>
 
-                    <div className="relative pt-8 md:pt-10 border-t border-[var(--border-color)] flex flex-col sm:flex-row items-center justify-between gap-4 md:gap-6">
-                        <p className="text-xs sm:text-sm font-black text-[var(--text-muted)] tracking-tight">&copy; {new Date().getFullYear()} Campus Bites. <span className="cursor-pointer hover:text-pink-500 transition-colors duration-500" onClick={handleArcadeClick}>All rights to your appetite.</span></p>
+                    <div className="relative pt-8 md:pt-10 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-4 md:gap-6">
+                        <p className="text-xs sm:text-sm font-mono-label font-bold text-white/70 tracking-tight">&copy; {new Date().getFullYear()} ACE-D-COMIDA. <span className="cursor-pointer hover:text-[#FF4D00] transition-colors duration-300" onClick={handleArcadeClick}>All rights to your appetite.</span></p>
                         <div 
-                            className="flex items-center space-x-3 bg-[var(--bg-card)] px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl border border-[var(--border-color)] cursor-pointer hover:border-[#00ff46] hover:bg-[#00ff46]/5 transition-all group select-none"
+                            className="flex items-center space-x-3 bg-[#141414] px-4 py-2 sm:px-5 sm:py-2.5 border border-white/25 cursor-pointer hover:border-[#00ff46] hover:bg-[#00ff46]/10 transition-all group select-none"
                             onClick={handleSecretClick}
                             title="System status"
                         >
-                            <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse group-hover:bg-[#00ff46] group-hover:shadow-[0_0_10px_#00ff46] transition-all"></span>
-                            <p className="text-[10px] font-black text-[var(--text-secondary)] uppercase tracking-widest leading-none group-hover:text-[#00ff46] transition-colors">Kitchens are Live</p>
+                            <span className="w-2 h-2 bg-[#FF4D00] rounded-full animate-pulse group-hover:bg-[#00ff46] group-hover:shadow-[0_0_10px_#00ff46] transition-all"></span>
+                            <p className="text-[10px] font-mono-label font-bold text-white/80 uppercase tracking-widest leading-none group-hover:text-[#00ff46] transition-colors">Kitchens are Live</p>
                         </div>
                     </div>
                 </div>
@@ -392,7 +416,7 @@ const FullScreenLoader = () => (
             <FiZap className="text-white w-8 h-8" />
         </div>
         <div className="flex flex-col items-center">
-            <p className="text-2xl font-bold text-[var(--text-primary)] tracking-tight mb-1">Campus Bites</p>
+            <p className="text-2xl font-bold text-[var(--text-primary)] tracking-tight mb-1">ACE-D-COMIDA</p>
             <p className="text-sm text-[var(--text-muted)] font-medium">Initialising secure session...</p>
         </div>
     </div>

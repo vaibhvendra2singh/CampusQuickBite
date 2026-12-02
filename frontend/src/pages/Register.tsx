@@ -100,8 +100,11 @@ const Register = () => {
             if (responseData?.requiresVerification) {
                 setMessage(responseData.message);
                 setStep(2);
+            } else if (responseData?.requiresApproval) {
+                setMessage(responseData.message || 'Owner account submitted! An admin must approve your account before you can log in.');
+                setTimeout(() => navigate('/login'), 3500);
             } else {
-                // Shop owners / admins: account is immediately active, redirect to login
+                // Admins: account is immediately active, redirect to login
                 setMessage(responseData?.message || 'Account created! You can now log in.');
                 setTimeout(() => navigate('/login'), 2000);
             }
@@ -191,11 +194,11 @@ const Register = () => {
                         <FadeIn delay={0.1} direction="up">
                             <div>
                                 <div className="mb-10" style={{ fontSize: '1.2rem', fontWeight: 900, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
-                                    <span style={{ color: 'var(--color-brand-500)' }}>Campus</span>Bites
+                                    <span style={{ color: 'var(--color-brand-500)' }}>ACE-D-</span>COMIDA
                                 </div>
                                 <h1 className="text-5xl xl:text-6xl font-black text-slate-800 dark:text-white tracking-tight leading-[1.1] mb-6 drop-shadow-md">
                                     Join<br />
-                                    <span className="text-brand-500">Campus Bites</span>
+                                    <span className="text-brand-500">ACE-D-COMIDA</span>
                                 </h1>
                                 <div className="flex items-center gap-3 mb-8">
                                     <span className="px-3 py-1 bg-brand-500 text-white text-xs font-semibold rounded-md">Get Started</span>
@@ -227,13 +230,13 @@ const Register = () => {
 
                 <div className="w-full lg:w-1/2 flex items-center justify-center p-4 sm:p-8 lg:p-16 relative">
                     <FadeIn delay={0.3} direction="up" className="w-full max-w-md">
-                        <div className="bg-[var(--glass-bg)] backdrop-blur-2xl p-5 sm:p-8 md:p-10 rounded-[2rem] sm:rounded-[2.5rem] border border-[var(--glass-border)] shadow-2xl">
+                        <div className="bg-[#0F0F0F] p-5 sm:p-8 md:p-10 border-2 border-[#262626] shadow-[8px_8px_0_#FF4D00]">
                             <div className="mb-10">
                                 <div className="lg:hidden mb-6 mx-auto text-center" style={{ fontSize: '1.1rem', fontWeight: 900, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
-                                    <span style={{ color: 'var(--color-brand-500)' }}>Campus</span>Bites
+                                    <span style={{ color: 'var(--color-brand-500)' }}>ACE-D-</span>COMIDA
                                 </div>
                                 <h2 className="text-3xl font-bold text-[var(--text-primary)] tracking-tight mb-2">Create account</h2>
-                                <p className="text-sm text-[var(--text-muted)]">Get started with Campus Bites</p>
+                                <p className="text-sm text-[var(--text-muted)]">Get started with ACE-D-COMIDA</p>
                             </div>
 
                             {step === 1 ? (
@@ -299,18 +302,18 @@ const Register = () => {
 
                                         <div>
                                             <label className="text-sm font-medium text-[var(--text-secondary)] block mb-2">Account type<span className="ml-1 text-red-500">*</span></label>
-                                            <div className="grid grid-cols-2 gap-3">
+                                            <div className="grid grid-cols-2 gap-3 font-mono-label">
                                                 <button
                                                     type="button"
                                                     onClick={() => handleRoleChange('STUDENT')}
-                                                    className={`py-3 px-4 rounded-xl border font-semibold text-sm transition-all ${role === 'STUDENT' ? 'border-brand-500 bg-brand-500/8 text-brand-500' : 'border-[var(--border-color)] bg-[var(--bg-input)] text-[var(--text-secondary)]'}`}
+                                                    className={`py-3 px-4 border-2 font-bold text-xs uppercase tracking-wider transition-all ${role === 'STUDENT' ? 'border-[#FF4D00] bg-[#FF4D00] text-white shadow-[3px_3px_0_#FFFFFF]' : 'border-[#333333] bg-[#141414] text-white hover:border-[#FF4D00]'}`}
                                                 >
                                                     Student
                                                 </button>
                                                 <button
                                                     type="button"
                                                     onClick={() => handleRoleChange('SHOP_OWNER')}
-                                                    className={`py-3 px-4 rounded-xl border font-semibold text-sm transition-all ${role === 'SHOP_OWNER' ? 'border-brand-500 bg-brand-500/8 text-brand-500' : 'border-[var(--border-color)] bg-[var(--bg-input)] text-[var(--text-secondary)]'}`}
+                                                    className={`py-3 px-4 border-2 font-bold text-xs uppercase tracking-wider transition-all ${role === 'SHOP_OWNER' ? 'border-[#FF4D00] bg-[#FF4D00] text-white shadow-[3px_3px_0_#FFFFFF]' : 'border-[#333333] bg-[#141414] text-white hover:border-[#FF4D00]'}`}
                                                 >
                                                     Shop Owner
                                                 </button>

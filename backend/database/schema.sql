@@ -1,4 +1,4 @@
--- Supabase PostgreSQL Schema for CampusBite
+-- Supabase PostgreSQL Schema for ACE-D-COMIDA
 
 -- Users Table
 CREATE TABLE IF NOT EXISTS public.users (

@@ -9,7 +9,7 @@ const PrivacyPolicy = () => {
  </div>
 
  <p className="text-[var(--text-muted)] text-lg mb-10 leading-relaxed text-center max-w-2xl mx-auto">
- CampusBite respects your privacy and is committed to protecting your personal information.
+ ACE-D-COMIDA respects your privacy and is committed to protecting your personal information.
  </p>
 
  <div className="space-y-10">
@@ -58,7 +58,7 @@ const PrivacyPolicy = () => {
  <section>
  <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-4 border-b border-[var(--border-color)] pb-2 flex items-center"><span className="w-8 h-8 rounded-lg bg-brand-50 text-brand-500 flex items-center justify-center mr-3 text-sm">03</span> Data Storage and Security</h2>
  <p className="text-[var(--text-muted)] leading-relaxed">
- CampusBite uses secure servers and encrypted communication (HTTPS).
+ ACE-D-COMIDA uses secure servers and encrypted communication (HTTPS).
  </p>
  </section>
 

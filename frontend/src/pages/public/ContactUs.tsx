@@ -6,22 +6,22 @@ const ContactUs = () => {
  <h1 className="text-4xl font-bold text-[var(--text-primary)] mb-6">Contact Us</h1>
  <h2 className="text-2xl font-bold text-[var(--text-primary)] mt-8 mb-4">Get in Touch</h2>
  <p className="text-[var(--text-muted)] text-lg mb-8 leading-relaxed">
- If you have questions, technical issues, or feedback about CampusBite, our support team is here to help.
+ If you have questions, technical issues, or feedback about ACE-D-COMIDA, our support team is here to help.
  </p>
 
  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
  <div className="bg-[var(--bg-card)] border border-[var(--border-color)] p-8 rounded-2xl shadow-sm">
  <h3 className="text-lg font-bold text-[var(--text-primary)] mb-3 text-brand-500 uppercase tracking-wide text-sm">Support Email</h3>
- <p className="text-[var(--text-primary)] font-medium text-lg mb-6"><a href="mailto:support@campusbite.com" className=" transition-colors">support@campusbite.com</a></p>
+ <p className="text-[var(--text-primary)] font-medium text-lg mb-6"><a href="mailto:support@ace-d-comida.com" className=" transition-colors">support@ace-d-comida.com</a></p>
 
  <h3 className="text-lg font-bold text-[var(--text-primary)] mb-3 text-brand-500 uppercase tracking-wide text-sm">General Inquiries</h3>
- <p className="text-[var(--text-primary)] font-medium text-lg"><a href="mailto:info@campusbite.com" className=" transition-colors">info@campusbite.com</a></p>
+ <p className="text-[var(--text-primary)] font-medium text-lg"><a href="mailto:info@ace-d-comida.com" className=" transition-colors">info@ace-d-comida.com</a></p>
  </div>
 
  <div className="bg-[var(--bg-card)] border border-[var(--border-color)] p-8 rounded-2xl shadow-sm">
  <h3 className="text-lg font-bold text-[var(--text-primary)] mb-3 text-brand-500 uppercase tracking-wide text-sm">Campus Location</h3>
  <address className="text-[var(--text-muted)] not-italic space-y-1 mb-6">
- <p className="font-medium text-[var(--text-primary)]">CampusBite Support</p>
+ <p className="font-medium text-[var(--text-primary)]">ACE-D-COMIDA Support</p>
  <p>Campus Food Services Office</p>
  <p>[Your University / Campus Name]</p>
  <p>[Campus Address Placeholder]</p>

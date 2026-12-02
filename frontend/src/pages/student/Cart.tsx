@@ -219,7 +219,7 @@ const Cart = () => {
                 order_id: rzpOrderId,
                 amount: Math.round(Number(rzpAmount)),
                 currency: "INR",
-                name: "CampusBite",
+                name: "ACE-D-COMIDA",
                 handler: async (response: any) => {
                     try {
                         // 4. Send the payment details to the backend to verify the signature

@@ -1,4 +1,4 @@
--- Seed file for testing CampusBite Backend
+-- Seed file for testing ACE-D-COMIDA Backend
 -- Add dummy users
 INSERT INTO public.users (id, name, email, password, role) VALUES
     ('11111111-1111-1111-1111-111111111111', 'Admin', 'admin@campusbite.app', '$2b$10$pBbx.qU92dnf8JPoTTkzyOIQXE9s5XFWRGyLM/aTLj1P5kzTuHCFW', 'admin'),
