@@ -127,7 +127,7 @@ const OrderHistory = () => {
 
     if (isLoading) {
         return (
-            <div className="max-w-6xl mx-auto py-24 space-y-8 animate-pulse px-6">
+            <div className="w-full py-24 space-y-8 animate-pulse">
                 <div className="h-4 bg-[var(--bg-input)] rounded-full w-32"></div>
                 <div className="h-16 bg-[var(--bg-input)] rounded-3xl w-64"></div>
                 {[1, 2].map(i => <div key={i} className="h-56 bg-[var(--bg-input)] rounded-[2.5rem] border-2 border-[var(--border-color)]"></div>)}
@@ -136,7 +136,7 @@ const OrderHistory = () => {
     }
 
     return (
-        <div className="max-w-6xl mx-auto animate-none relative pb-40 px-6">
+        <div className="w-full animate-none relative pb-40">
             <Link to="/restaurants" className="group inline-flex items-center text-[var(--text-muted)]  transition-all font-black text-sm uppercase tracking-widest mb-10">
                 <FiArrowLeft className="mr-2 transition-all duration-150" />
                 Back to explore

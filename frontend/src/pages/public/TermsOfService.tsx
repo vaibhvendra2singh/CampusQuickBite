@@ -32,7 +32,7 @@ const TermsOfService = () => {
     };
 
  return (
- <div className="max-w-4xl mx-auto py-10 px-4 animate-none">
+ <div className="w-full py-10 animate-none">
  <div className="mb-10 text-center">
  <h1 className="text-4xl font-bold text-[var(--text-primary)] mb-4">Terms of Service</h1>
  <p className="text-[var(--text-muted)] text-sm font-semibold uppercase tracking-widest">Last Updated: March 2026</p>

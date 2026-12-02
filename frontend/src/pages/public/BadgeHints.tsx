@@ -62,7 +62,7 @@ const BadgeHints = () => {
     };
 
     return (
-        <div className="max-w-4xl mx-auto py-12 px-4 animate-fade-in relative z-10">
+        <div className="w-full py-12 animate-fade-in relative z-10">
             <div className="mb-12 text-center">
                 <FiLock className="w-16 h-16 mx-auto text-brand-500 mb-6 drop-shadow-[0_0_15px_rgba(37,99,235,0.5)]" />
                 <h1 className="text-4xl md:text-5xl font-black text-[var(--text-primary)] mb-4 tracking-tighter">Classified Intel</h1>

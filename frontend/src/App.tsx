@@ -154,7 +154,7 @@ const Header = React.memo(() => {
 
     return (
         <header
-            className="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 z-[60] w-[96%] max-w-5xl px-3 sm:px-4 py-2 sm:py-2.5 bg-black text-white border-2 border-black rounded-full transition-all duration-300 flex items-center justify-between gap-2 md:gap-6"
+            className="fixed top-4 md:top-6 left-1/2 -translate-x-1/2 z-[60] w-[96%] px-3 sm:px-5 py-2 sm:py-2.5 bg-black text-white border-2 border-black rounded-full transition-all duration-300 flex items-center justify-between gap-2 md:gap-6"
             style={{ boxShadow: '0 8px 28px rgba(0, 0, 0, 0.35)' }}
         >
             <Link
@@ -306,7 +306,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
 
 
-            <main className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 md:px-12 pb-16 pt-24 sm:pt-28 md:pt-32 relative z-0 isolation-auto transition-all duration-150">
+            <main className="flex-1 w-full px-4 sm:px-6 md:px-8 pb-16 pt-24 sm:pt-28 md:pt-32 relative z-0 isolation-auto transition-all duration-150">
                 {children}
             </main>
 
@@ -320,7 +320,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             )}
 
             <footer className="py-10 md:py-12 bg-black text-white border-t-[6px] md:border-t-[8px] border-[#FF4D00] relative z-50">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+                <div className="w-full px-4 sm:px-6 md:px-8">
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-10 md:mb-12">
                         <div className="sm:col-span-2">
                             <div className="flex items-center space-x-3 mb-5 md:mb-8">

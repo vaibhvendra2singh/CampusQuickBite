@@ -42,7 +42,7 @@ const OwnerAnalytics = () => {
 
  if (isLoading) {
  return (
-  <div className="max-w-7xl mx-auto p-8 animate-pulse space-y-12 pt-20">
+  <div className="w-full p-4 animate-pulse space-y-12 pt-20">
   <div className="h-20 bg-slate-100 dark:bg-slate-800 rounded-[2rem] w-64"></div>
   <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
    <div className="h-48 bg-slate-100 dark:bg-slate-800 rounded-[3rem]"></div>
@@ -57,7 +57,7 @@ const OwnerAnalytics = () => {
  if (!data) return <div className="p-20 text-center font-black text-4xl">No data available. Get your first order!</div>;
 
  return (
- <div className="max-w-7xl mx-auto pb-40 px-6 animate-none pt-10">
+ <div className="w-full pb-40 animate-none pt-10">
   {data?.isReset && (
    <div className="mb-6 p-4 bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 rounded-2xl flex items-center gap-3">
     <FiActivity className="w-5 h-5 text-amber-500 flex-shrink-0" />

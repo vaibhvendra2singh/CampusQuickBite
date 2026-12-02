@@ -245,7 +245,7 @@ const OrderLiveStatus = () => {
 
     return (
         <FadeIn delay={0.1}>
-            <div className="max-w-5xl mx-auto py-8 px-6 pb-24 relative z-10">
+            <div className="w-full py-8 pb-24 relative z-10">
                 <div
                     className="backdrop-blur-2xl rounded-[3rem] overflow-hidden shadow-2xl"
                     style={{ backgroundColor: 'var(--glass-bg)', border: '1px solid var(--glass-border)' }}

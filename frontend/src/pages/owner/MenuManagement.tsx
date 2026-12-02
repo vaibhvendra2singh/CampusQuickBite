@@ -138,7 +138,7 @@ const MenuManagement = () => {
     };
 
     return (
-        <div className="max-w-6xl mx-auto animate-none relative pb-40 px-6">
+        <div className="w-full animate-none relative pb-40">
             <div className="mb-16 pt-10">
                 <Link to="/owner/dashboard" className="inline-flex items-center space-x-3 group text-slate-500 transition-all font-semibold uppercase tracking-wider text-[11px] bg-slate-100 dark:bg-slate-800/50 px-5 py-3 rounded-xl border border-transparent mb-10 shadow-sm">
                     <FiArrowLeft className="w-3.5 h-3.5 transition-" />

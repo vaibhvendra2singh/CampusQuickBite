@@ -214,7 +214,7 @@ const OwnerOrderHistory = () => {
  };
 
  return (
-  <div className="animate-none pb-40 px-6 max-w-7xl mx-auto pt-10">
+  <div className="animate-none pb-40 w-full pt-10">
    <div className="mb-12">
     <Link to="/owner/dashboard" className="inline-flex items-center space-x-3 group text-slate-500  transition-all font-semibold uppercase tracking-wider text-[11px] bg-slate-100 dark:bg-slate-800/50 px-5 py-3 rounded-xl border border-transparent  mb-10 shadow-sm">
      <FiChevronLeft className="w-3.5 h-3.5 transition-" />

@@ -218,7 +218,7 @@ const OutletMenu = () => {
 
     if (isLoading) {
         return (
-            <div className="max-w-6xl mx-auto py-12 space-y-6 animate-pulse px-6">
+            <div className="w-full py-12 space-y-6 animate-pulse">
                 <div className="h-5 bg-[var(--bg-input)] rounded-lg w-24"></div>
                 <div className="h-8 bg-[var(--bg-input)] rounded-lg w-64"></div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
@@ -233,7 +233,7 @@ const OutletMenu = () => {
     const hasActiveFilters = searchQuery || activeFilters.length > 0 || showFavsOnly || priceSort !== 'none';
 
     return (
-        <div className="max-w-6xl mx-auto animate-none relative pb-32 sm:pb-48 px-3 sm:px-5 md:px-6">
+        <div className="w-full animate-none relative pb-32 sm:pb-48">
             <div className="mb-10">
                 <Link to="/restaurants" className="group inline-flex items-center text-[var(--text-muted)]  transition-all font-bold text-sm">
                     <FiArrowLeft className="mr-2 transition-all duration-150" />

@@ -62,7 +62,7 @@ const Leaderboard = () => {
     if (loading) return <div className="p-8 text-center text-[var(--text-muted)] animate-none font-medium text-sm">Loading leaderboard...</div>;
 
     return (
-        <div className="max-w-4xl mx-auto p-6 md:p-12 animate-none">
+        <div className="w-full py-6 md:py-10 animate-none">
             <div className="mb-10 text-center">
                 <div className="w-12 h-12 bg-brand-50 text-brand-500 flex items-center justify-center rounded-2xl mx-auto shadow-sm mb-4">
                     <FiTrendingUp className="w-6 h-6" />

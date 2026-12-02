@@ -2,7 +2,7 @@
 
 const HelpFAQ = () => {
  return (
- <div className="max-w-4xl mx-auto py-10 px-4 animate-none">
+ <div className="w-full py-10 animate-none">
  <h1 className="text-4xl font-bold text-[var(--text-primary)] mb-6">Help Center</h1>
  <p className="text-[var(--text-muted)] text-lg mb-8 leading-relaxed">
  Welcome to the ACE-D-COMIDA Help Center. Here you’ll find answers to common questions about ordering food, managing your account, and using the platform.

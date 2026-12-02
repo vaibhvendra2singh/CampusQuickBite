@@ -245,8 +245,8 @@ const HomepageSections = ({ outlets }: { outlets: Outlet[] }) => {
         <div className="relative w-full min-h-screen">
             {showMatrix && <MatrixRain onComplete={() => setShowMatrix(false)} duration={3500} />}
 
-            {/* MAIN CONTENT AREA - CENTERED */}
-            <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-12 relative z-10">
+            {/* MAIN CONTENT AREA - FULL WIDTH */}
+            <main className="w-full pb-12 relative z-10">
                 {/* Hero Header — full first-screen fold so search sits below */}
                 <div className="min-h-[calc(100vh-7rem)] flex flex-col justify-center w-full text-center pb-10">
                     <FadeIn delay={0.1}>

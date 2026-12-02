@@ -70,7 +70,7 @@ const RestaurantsPage = () => {
 
     if (isLoading) {
         return (
-            <div className="max-w-7xl mx-auto px-4 py-8 animate-pulse space-y-6 mt-4">
+            <div className="w-full py-8 animate-pulse space-y-6 mt-4">
                 <div className="h-10 bg-[var(--bg-input)] rounded-xl w-64 mb-8"></div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {[1, 2, 3, 4, 5, 6].map(i => (
@@ -82,7 +82,7 @@ const RestaurantsPage = () => {
     }
 
     return (
-        <div className="max-w-7xl mx-auto px-6 py-12 mt-4 animate-none pb-32">
+        <div className="w-full py-8 mt-4 animate-none pb-32">
             <div className="mb-12">
                 <Link to="/" className="inline-flex items-center text-sm font-bold text-[var(--text-muted)]  transition-all mb-8 group">
                     <FiArrowLeft className="mr-2 transition-all duration-150" />

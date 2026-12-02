@@ -2,7 +2,7 @@
 
 const ContactUs = () => {
  return (
- <div className="max-w-4xl mx-auto py-10 px-4 animate-none">
+ <div className="w-full py-10 animate-none">
  <h1 className="text-4xl font-bold text-[var(--text-primary)] mb-6">Contact Us</h1>
  <h2 className="text-2xl font-bold text-[var(--text-primary)] mt-8 mb-4">Get in Touch</h2>
  <p className="text-[var(--text-muted)] text-lg mb-8 leading-relaxed">
